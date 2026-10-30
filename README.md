@@ -27,4 +27,12 @@ react_angular/
 | **Cloud Storage** | Google Drive API | `v3` (`5 TB Plan`) | Encrypted binary blob storage (`IStorageProvider`) |
 
 ---
+
+## 🔒 End-to-End Encryption (E2EE) Security Boundary
+
+1. **On-Device Key Derivation**: Master keys are derived locally in the browser using `PBKDF2` / `AES-256-GCM` and never leave the client device.
+2. **Ciphertext-Only Transmission**: Photos, videos, audio notes, and documents are encrypted into binary ciphertext blobs (`*.bin`) + Initialization Vectors (`IV`) before upload.
+3. **Zero-Knowledge Cloud Storage**: Neither the `.NET 10` backend nor Google Drive ever receives plaintext media or raw cryptographic keys.
+
+---
 *Building step-by-step from scratch.*
