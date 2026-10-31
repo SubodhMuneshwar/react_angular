@@ -35,4 +35,19 @@ react_angular/
 3. **Zero-Knowledge Cloud Storage**: Neither the `.NET 10` backend nor Google Drive ever receives plaintext media or raw cryptographic keys.
 
 ---
+
+## 🧪 Local Development & Verification
+
+```powershell
+# Frontend (React 19 + Vite 8)
+npm.cmd --prefix react run dev
+npm.cmd --prefix react run lint
+npm.cmd --prefix react run build
+
+# Backend (.NET 10 Web API)
+dotnet build backend
+dotnet run --project backend
+```
+
+---
 *Building step-by-step from scratch.*
