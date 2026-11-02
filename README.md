@@ -50,4 +50,14 @@ dotnet run --project backend
 ```
 
 ---
+
+## 🎯 Implementation Roadmap
+
+- [x] **Workspace & Guardrails**: Configure `GEMINI.md`, `.gitignore` secret filters, and `scaffold-vertical-slice` skill.
+- [x] **Frontend Initialization**: Scaffold React `19.3.1` + Vite `8.3.5` + ESLint `10.13.0`.
+- [ ] **Phase 1 — React UI & Hooks**: Build `Header`, `MemoryCard`, `MemoryModal`, `useMemories`, and `useDebounce`.
+- [ ] **Phase 2 — Client-Side E2EE**: Implement Web Crypto `PBKDF2` key derivation and `AES-256-GCM` media encryption/decryption.
+- [ ] **Phase 3 — .NET 10 API & Google Drive Storage**: Build `MemoriesController`, `MemoryService`, and Google Drive v3 `IStorageProvider`.
+
+---
 *Building step-by-step from scratch.*
