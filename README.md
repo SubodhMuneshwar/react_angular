@@ -60,4 +60,16 @@ dotnet run --project backend
 - [ ] **Phase 3 — .NET 10 API & Google Drive Storage**: Build `MemoriesController`, `MemoryService`, and Google Drive v3 `IStorageProvider`.
 
 ---
+
+## 🐉 Branding Candidates (Dragon Ball Inspired)
+
+| Name | Inspiration |
+| :--- | :--- |
+| **Mocuto Rosé** | Fusion of our nicknames (Motyaa + Cutoo) with Goku Black's Super Saiyan Rosé |
+| **Mocuto Chamber** | Our own private Hyperbolic Time Chamber |
+| **Rosé Ring** | Goku Black's Time Ring used to cross into another timeline |
+| **TimeNest** | The Xenoverse sanctuary where every timeline and memory is guarded |
+| **Zero Timeline** | Zero outsiders — only the two of us can see what's inside |
+
+---
 *Building step-by-step from scratch.*
