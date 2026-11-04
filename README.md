@@ -72,4 +72,17 @@ dotnet run --project backend
 | **Zero Timeline** | Zero outsiders — only the two of us can see what's inside |
 
 ---
+
+## ⚖️ Frontend Framework Evaluation (React 19 vs Angular 22)
+
+| Criterion | React 19 + Vite 8 | Angular 22 |
+| :--- | :--- | :--- |
+| **Web Crypto + Blob URL handling** | Hooks with `useEffect` cleanup | RxJS/Signals + `DomSanitizer` |
+| **Media-rich UI ecosystem** | Large (icons, animation, dropzones) | Enterprise/form focused |
+| **Build speed** | ~250 ms production build | Heavier CLI pipeline |
+| **Similarity to C# / .NET** | Functional JS/JSX | Classes, decorators, DI |
+
+> Status: React 19 is the primary frontend; Angular remains an optional Phase 2 study track.
+
+---
 *Building step-by-step from scratch.*
