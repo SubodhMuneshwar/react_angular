@@ -21,6 +21,7 @@ pnpm-debug.log*
 
 # Environment files
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
@@ -39,8 +40,23 @@ Thumbs.db
 # .NET local configuration and secrets
 appsettings.Development.json
 appsettings.Local.json
+appsettings.Production.json
+appsettings.*.local.json
 
-# Google Cloud & Google Drive credentials / secrets
+# Google Cloud, OAuth tokens & Vault setup secrets
 *client_secret*.json
 *credentials*.json
 *-service-account*.json
+*token*.json
+*refresh_token*
+*setup_token*
+.vault-secrets*
+
+# Local SQLite database, data folder & temp staging files
+backend/data/
+**/temp-staging/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
