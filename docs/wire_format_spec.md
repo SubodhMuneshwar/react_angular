@@ -1,0 +1,83 @@
+# 📦 MV01 Wire Format & Cryptographic Test Vectors Specification
+
+This document defines the exact binary specification and deterministic test vectors for the **Mocuto Vault v01 (`MV01`)** format used across `thumb.bin`, `media.bin`, and `meta.bin`.
+
+---
+
+## 1. File Structure Overview
+
+An `MV01` file consists of an **18-byte header embedded in Chunk 0**, followed immediately by contiguous, authenticated `AES-256-GCM` ciphertext chunks:
+
+```text
++-----------------------+-----------------------------+-----------------------------+
+| Header (18 Bytes)     | Chunk 0 Body                | Chunk 1 Body (if present)   |
+| (Magic, Version, etc) | (Ciphertext + 16-byte Tag)  | (Ciphertext + 16-byte Tag)  |
++-----------------------+-----------------------------+-----------------------------+
+```
+
+---
+
+## 2. Header Layout (18 Bytes Total)
+
+| Offset (Bytes) | Field Name | Data Type | Value / Description |
+| :--- | :--- | :--- | :--- |
+| `0..3` (4 B) | `Magic` | ASCII `MV01` | Magic number (`0x4D 0x56 0x30 0x31`) |
+| `4` (1 B) | `FormatVersion` | `uint8` | Format version (`0x01`) |
+| `5` (1 B) | `Role` | `uint8` | `1` = `thumb`, `2` = `media`, `3` = `meta` |
+| `6..9` (4 B) | `ChunkSize` | `uint32 BE` | Plaintext chunk size. **Must strictly equal `4,194,304` (4 MiB)** |
+| `10..17` (8 B) | `FileNoncePrefix` | `byte[8]` | Cryptographically random prefix generated fresh per file |
+
+> **Validation Invariant**: If `ChunkSize` does not equal `4,194,304` (`0x00400000`), the file parser must immediately reject the stream.
+
+---
+
+## 3. Chunk Body & Cryptographic Construction
+
+* **Plaintext Chunk Size**: Maximum `4 MiB` (`4,194,304` bytes).
+* **Chunk Nonce (12 Bytes)**:
+  ```text
+  Nonce = FileNoncePrefix (8 bytes) || chunkIndex (uint32 BE, 4 bytes)
+  ```
+* **Additional Authenticated Data (`AAD`) (23 Bytes)**:
+  ```text
+  AAD = formatVersion (uint8, 1 B)
+      || memoryId (16 B UUID bytes, RFC 4122 Big-Endian)
+      || role (uint8, 1 B)
+      || chunkIndex (uint32 BE, 4 B)
+      || isFinal (uint8, 1 B: 0x00 or 0x01)
+  ```
+
+> [!IMPORTANT]
+> **RFC 4122 Big-Endian UUID**: JavaScript `crypto.randomUUID()` parses to big-endian network byte order. In .NET 10, always use `Guid.TryWriteBytes(span, bigEndian: true)` to ensure identical bit-for-bit AAD across runtimes.
+
+---
+
+## 4. Deterministic Test Vectors
+
+### Vector 0: Empty (0-Byte) File
+* **Plaintext**: Empty (0 bytes).
+* **Chunks**: 1 chunk (`chunkIndex = 0`, `isFinal = 1`).
+* **Header**: 18 bytes.
+* **Ciphertext**: 0 bytes + 16 bytes GCM authentication tag.
+* **Total File Size**: **34 bytes**.
+
+### Vector A: Minimal 1-Byte File
+* **Plaintext**: `0x42` (ASCII `'B'`).
+* **Chunks**: 1 chunk (`chunkIndex = 0`, `isFinal = 1`).
+* **Header**: 18 bytes.
+* **Ciphertext**: 1 byte + 16 bytes GCM authentication tag.
+* **Total File Size**: **35 bytes**.
+
+### Vector B: Exact Chunk Boundary (4 MiB)
+* **Plaintext**: Exactly `4,194,304` bytes.
+* **Chunks**: 1 chunk (`chunkIndex = 0`, `isFinal = 1`).
+* **Header**: 18 bytes.
+* **Ciphertext**: 4,194,304 bytes + 16 bytes GCM authentication tag.
+* **Total File Size**: **4,194,338 bytes**.
+
+### Vector C: Boundary Overflow (4 MiB + 1 Byte)
+* **Plaintext**: `4,194,305` bytes.
+* **Chunks**: 2 chunks:
+  - **Chunk 0**: `4,194,304` bytes ciphertext + 16-byte tag (`chunkIndex = 0`, `isFinal = 0`).
+  - **Chunk 1**: `1` byte ciphertext + 16-byte tag (`chunkIndex = 1`, `isFinal = 1`).
+* **Total File Size**: `18 + (4,194,304 + 16) + (1 + 16) =` **4,194,355 bytes**.
