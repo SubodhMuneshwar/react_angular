@@ -1,0 +1,45 @@
+# ☁️ Cloud Storage, Two-Phase Resumable Commit & Staging Specification
+
+This document details the background resumable upload pipeline, commit marker ordering, temp-disk staging safety limits, and crash-safe startup reconciliation with Google Drive.
+
+---
+
+## 1. Commit Marker Ordering
+
+To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `media.bin`, `meta.bin`):
+
+1. **Step 1**: The client uploads all chunks via `PUT /api/memories/{id}/blobs/{role}/chunks/{n}` to server temp disk.
+2. **Step 2**: The client calls `POST /api/memories/{id}/commit`.
+   - The server validates chunk completeness and sizes.
+   - The server returns `202 Accepted { status: "Uploading" }` immediately.
+3. **Step 3 (Background)**:
+   - Upload `thumb.bin` with Google Drive `appProperties { status: "pending" }`.
+   - Upload `media.bin` with Google Drive `appProperties { status: "pending" }`.
+   - Upload `meta.bin` **LAST** with Google Drive `appProperties { status: "pending" }`.
+   - Flip `thumb.bin` and `media.bin` to `appProperties { status: "committed" }`.
+   - Flip `meta.bin` to `appProperties { status: "committed" }` **LAST**.
+   - Mark the memory as `Committed` in local SQLite index and purge temp-disk staging files.
+
+> **Why `meta.bin` is the Commit Marker**: If a power failure or crash occurs during upload, Drive files without a committed `meta.bin` are easily identified as incomplete during startup reconciliation.
+
+---
+
+## 2. Server Staging Limits & Safety Guardrails
+
+| Metric | Enforced Limit | Behavior on Breach |
+| :--- | :--- | :--- |
+| **Max Chunk Size** | `8 MiB` | `413 Payload Too Large` |
+| **Max `meta.bin` Size** | `64 KiB` | `400 Bad Request (Metadata Oversized)` |
+| **Max Concurrent Uploads** | `3` per active session | `429 Too Many Requests` |
+| **Total Temp-Disk Allocation** | `5 GB` | `507 Insufficient Storage` |
+
+---
+
+## 3. Crash-Safe Startup Reconciliation & Activity-Based TTL
+
+1. **Activity-Based 2-Hour TTL**:
+   - The 2-hour TTL for pending uploads is measured from the **last chunk activity timestamp**, not creation time. Large files on slow mobile connections are never prematurely deleted as long as chunks are actively arriving.
+2. **Server Restart Reconciliation**:
+   - On server startup, the background daemon queries Google Drive for files tagged with `appProperties { status: "committed" }`.
+   - If a memory has a committed `meta.bin` on Drive but local SQLite still reads `Uploading` (e.g. server crashed right before the DB commit), SQLite is reconciled to `Committed`.
+   - Any Drive files tagged with `status: "pending"` where the last activity is older than 2 hours are pruned from Drive.
