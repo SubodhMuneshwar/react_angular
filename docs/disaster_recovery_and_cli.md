@@ -1,0 +1,50 @@
+# 🛡️ Standalone Decrypt CLI & Disaster Recovery Specification
+
+This document defines the operation of the standalone offline .NET Decrypt CLI and the "Wipe the Server and Restore from Drive" disaster recovery drill.
+
+---
+
+## 1. Standalone Offline Decrypt CLI (`tools/decrypt-vault/`)
+
+The standalone Decrypt CLI guarantees that users can recover their entire photo and video library even if the web server permanently ceases to exist.
+
+### Prerequisites
+1. A local copy or sync of the Google Drive vault folder containing:
+   - `vault.json`
+   - All `{memoryId}_thumb.bin`, `{memoryId}_media.bin`, and `{memoryId}_meta.bin` files.
+2. The user's secret Passphrase OR the 256-bit Base32 Recovery Key.
+
+### Execution Command
+```bash
+dotnet run --project tools/decrypt-vault -- --vault-dir ./drive-backup/ --out ./decrypted-memories/
+```
+
+### Decryption Pipeline
+1. Parses `vault.json` to extract `salt`, `kdfParams`, and `wrappedDek`.
+2. Prompts user for Passphrase (or Recovery Key) and derives `K_kek` using `PBKDF2-SHA256` (600,000 iterations).
+3. Unwraps the `DEK` via `AES-256-GCM` using `AAD = "wrapped-dek-v1:primary"`.
+4. Derives `K_canary = HKDF(DEK, "vault-canary-v1")` and verifies canary integrity.
+5. For each `{memoryId}`:
+   - Derives `K_meta` and decrypts `meta.bin` to extract title, story, author, date, and original file MIME type.
+   - Derives `K_media` and decrypts `media.bin` chunk by chunk, verifying RFC 4122 UUID AAD on each slice.
+   - Saves clean, unencrypted output to:  
+     `./decrypted-memories/{date}_{title}/{media.jpg}`.
+
+---
+
+## 2. Disaster Recovery Drill: "Wipe Server & Restore from Drive"
+
+This drill proves that the local server and SQLite index are disposable caches, and Google Drive remains the true source of truth.
+
+### The Drill Scenario
+1. Stop the backend server.
+2. Completely delete the local SQLite database (`vault.db`, `vault.db-wal`, `vault.db-shm`) and thumbnail cache.
+3. Run the automated rebuild command:
+   ```bash
+   dotnet run --project backend -- --rebuild-index
+   ```
+4. **Verification Checks**:
+   - `vault.json` is re-downloaded from Google Drive and credentials table is re-seeded.
+   - All memories tagged `appProperties { status: "committed" }` are scanned.
+   - Each `meta.bin` is downloaded and its encrypted payload is cached into the fresh SQLite index.
+   - The web app is restarted, unlocked with the passphrase, and all memories load with zero data loss.
