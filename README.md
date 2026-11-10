@@ -55,9 +55,27 @@ dotnet run --project backend
 
 - [x] **Workspace & Guardrails**: Configure `GEMINI.md`, `.gitignore` secret filters, and `scaffold-vertical-slice` skill.
 - [x] **Frontend Initialization**: Scaffold React `19.3.1` + Vite `8.3.5` + ESLint `10.13.0`.
-- [ ] **Phase 1 — React UI & Hooks**: Build `Header`, `MemoryCard`, `MemoryModal`, `useMemories`, and `useDebounce`.
-- [ ] **Phase 2 — Client-Side E2EE**: Implement Web Crypto `PBKDF2` key derivation and `AES-256-GCM` media encryption/decryption.
-- [ ] **Phase 3 — .NET 10 API & Google Drive Storage**: Build `MemoriesController`, `MemoryService`, and Google Drive v3 `IStorageProvider`.
+- [x] **Cryptographic Architecture & Specification**: Document [ARCHITECTURE.md](ARCHITECTURE.md), [Wire Format Spec](docs/wire_format_spec.md), and [Storage Resumability](docs/storage_and_resumability.md).
+- [ ] **Step 2 — Google Drive OAuth Spike**: Prove app-owned folder creation, 20 MB resumable upload, range download, appProperties tagging, and refresh token persistence.
+- [ ] **Step 3 — Web Crypto Module & Vitest**: Implement `PBKDF2`, `HKDF`, and `AES-256-GCM` chunking with full test vector suite.
+- [ ] **Step 3.5 — Standalone .NET Decrypt CLI**: Cross-implementation test proving RFC 4122 UUID endianness and AAD parity.
+- [ ] **Step 4 — .NET 10 Backend & SQLite WAL**: Build two-phase upload staging, `vault.json` Drive sync, and index reconstruction.
+- [ ] **Step 5 — React 19 UI & Web Worker**: Build Lock Screen, gallery, voice recorder, and 15-minute worker auto-lock.
+- [ ] **Step 6 — Hardening & VPS Deployment**: Disaster recovery drill ("Wipe server & restore from Drive") and Caddy deployment.
+
+---
+
+## 🧪 Step 2 Console Spike: 9 Acceptance Criteria
+
+1. Creates an app-owned vault folder on Google Drive.
+2. Re-finds the existing folder on subsequent runs without duplicates.
+3. Resumable upload of a ~20 MB test binary blob (using 256 KiB chunk multiples).
+4. `Range` download of arbitrary byte ranges (e.g., bytes 1024..2047) matching original bytes.
+5. Query files by Google Drive `appProperties`.
+6. Flip an `appProperties` value (`status: "pending"` ➔ `"committed"`).
+7. Move a test file to Drive Trash and verify it disappears from `trashed = false` queries.
+8. Persist refresh token in `%AppData%` so program restarts require zero browser prompts.
+9. Verify zero secrets or tokens are tracked in git repository.
 
 ---
 
