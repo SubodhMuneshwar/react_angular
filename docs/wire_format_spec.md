@@ -90,3 +90,7 @@ An `MV01` file consists of an **18-byte header embedded in Chunk 0**, followed i
 | :--- | :--- | :--- | :--- |
 | Primary KEK (`K_kek`) | PBKDF2 Master Secret | `vault-kek-v1` | 256 bits |
 | Primary Auth (`K_auth`) | PBKDF2 Master Secret | `vault-auth-v1` | 256 bits |
+| Recovery KEK (`K_kek_r`) | 256-bit Recovery Key | `recovery-kek-v1` | 256 bits |
+| Recovery Auth (`K_auth_r`) | 256-bit Recovery Key | `recovery-auth-v1` | 256 bits |
+| Canary Key (`K_canary`) | Master `DEK` | `vault-canary-v1` | 256 bits |
+| Per-File Asset Key | Master `DEK` | `file:{memoryId}:{role}` | 256 bits |
