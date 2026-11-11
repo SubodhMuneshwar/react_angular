@@ -81,3 +81,12 @@ An `MV01` file consists of an **18-byte header embedded in Chunk 0**, followed i
   - **Chunk 0**: `4,194,304` bytes ciphertext + 16-byte tag (`chunkIndex = 0`, `isFinal = 0`).
   - **Chunk 1**: `1` byte ciphertext + 16-byte tag (`chunkIndex = 1`, `isFinal = 1`).
 * **Total File Size**: `18 + (4,194,304 + 16) + (1 + 16) =` **4,194,355 bytes**.
+
+---
+
+## 5. HKDF Domain-Separation Info Strings
+
+| Key Purpose | Base Key | HKDF `info` String (UTF-8) | Output Length |
+| :--- | :--- | :--- | :--- |
+| Primary KEK (`K_kek`) | PBKDF2 Master Secret | `vault-kek-v1` | 256 bits |
+| Primary Auth (`K_auth`) | PBKDF2 Master Secret | `vault-auth-v1` | 256 bits |
