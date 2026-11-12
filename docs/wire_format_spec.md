@@ -99,3 +99,13 @@ An `MV01` file consists of an **18-byte header embedded in Chunk 0**, followed i
 
 * Primary wrapped DEK uses `AES-256-GCM` with 12-byte random nonce and UTF-8 AAD `wrapped-dek-v1:primary`.
 * Recovery wrapped DEK uses `AES-256-GCM` with 12-byte random nonce and UTF-8 AAD `wrapped-dek-v1:recovery`.
+
+---
+
+## 6. Byte-Level Header Hex Layout
+
+```text
+Byte:  00 01 02 03 | 04 | 05 | 06 07 08 09 | 10 11 12 13 14 15 16 17
+Hex:   4D 56 30 31 | 01 | 02 | 00 40 00 00 | <8-byte FileNoncePrefix>
+Desc:  'M''V''0''1'| v1 |role| 4,194,304 B | CSPRNG per-encryption
+```
