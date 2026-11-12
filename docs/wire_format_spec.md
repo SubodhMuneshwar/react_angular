@@ -116,3 +116,9 @@ Desc:  'M''V''0''1'| v1 |role| 4,194,304 B | CSPRNG per-encryption
 * `0x02`: `media` (encrypted primary photo, video, audio, or document)
 * `0x03`: `meta` (encrypted JSON metadata sidecar, capped at 64 KiB)
 * Any other byte value (`0x00`, `0x04..0xFF`) must be rejected with `InvalidRoleError`.
+
+---
+
+## 7. Cross-Runtime UUID Endianness Guide
+
+JavaScript parses canonical UUID strings (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`) directly into 16 big-endian bytes by stripping hyphens and hex-decoding pairs.
