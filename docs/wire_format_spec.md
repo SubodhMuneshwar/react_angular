@@ -124,3 +124,13 @@ Desc:  'M''V''0''1'| v1 |role| 4,194,304 B | CSPRNG per-encryption
 JavaScript parses canonical UUID strings (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`) directly into 16 big-endian bytes by stripping hyphens and hex-decoding pairs.
 
 In .NET 10, `Guid.ToByteArray()` uses legacy COM mixed-endian layout for the first three fields. Always write AAD UUID bytes with `guid.TryWriteBytes(aadSpan.Slice(1, 16), bigEndian: true)` and parse with `new Guid(span, bigEndian: true)`.
+
+### 7.1 Exact 23-Byte AAD Offsets
+
+| Offset | Length | Field | Encoding |
+| :--- | :--- | :--- | :--- |
+| `0` | `1 B` | `formatVersion` | `0x01` (`uint8`) |
+| `1..16` | `16 B` | `memoryId` | RFC 4122 big-endian UUID |
+| `17` | `1 B` | `role` | `1`, `2`, or `3` (`uint8`) |
+| `18..21` | `4 B` | `chunkIndex` | `uint32` big-endian (`0..N-1`) |
+| `22` | `1 B` | `isFinal` | `0x00` (more chunks) or `0x01` (last chunk) |
