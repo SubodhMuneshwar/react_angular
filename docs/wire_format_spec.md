@@ -122,3 +122,5 @@ Desc:  'M''V''0''1'| v1 |role| 4,194,304 B | CSPRNG per-encryption
 ## 7. Cross-Runtime UUID Endianness Guide
 
 JavaScript parses canonical UUID strings (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`) directly into 16 big-endian bytes by stripping hyphens and hex-decoding pairs.
+
+In .NET 10, `Guid.ToByteArray()` uses legacy COM mixed-endian layout for the first three fields. Always write AAD UUID bytes with `guid.TryWriteBytes(aadSpan.Slice(1, 16), bigEndian: true)` and parse with `new Guid(span, bigEndian: true)`.
