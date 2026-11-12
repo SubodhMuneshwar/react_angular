@@ -109,3 +109,10 @@ Byte:  00 01 02 03 | 04 | 05 | 06 07 08 09 | 10 11 12 13 14 15 16 17
 Hex:   4D 56 30 31 | 01 | 02 | 00 40 00 00 | <8-byte FileNoncePrefix>
 Desc:  'M''V''0''1'| v1 |role| 4,194,304 B | CSPRNG per-encryption
 ```
+
+### 6.1 Role Byte Values
+
+* `0x01`: `thumb` (encrypted preview thumbnail)
+* `0x02`: `media` (encrypted primary photo, video, audio, or document)
+* `0x03`: `meta` (encrypted JSON metadata sidecar, capped at 64 KiB)
+* Any other byte value (`0x00`, `0x04..0xFF`) must be rejected with `InvalidRoleError`.
