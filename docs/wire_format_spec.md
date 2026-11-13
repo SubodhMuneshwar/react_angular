@@ -134,3 +134,9 @@ In .NET 10, `Guid.ToByteArray()` uses legacy COM mixed-endian layout for the fir
 | `17` | `1 B` | `role` | `1`, `2`, or `3` (`uint8`) |
 | `18..21` | `4 B` | `chunkIndex` | `uint32` big-endian (`0..N-1`) |
 | `22` | `1 B` | `isFinal` | `0x00` (more chunks) or `0x01` (last chunk) |
+
+---
+
+## 8. Chunk Counter Bounds & Nonce Safety
+
+With a 32-bit big-endian chunk counter and 4 MiB chunks, the theoretical limit per file is `2^32 * 4 MiB`, while application policy caps v1 media blobs at `150–200 MB` (~38–50 chunks).
