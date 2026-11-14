@@ -144,3 +144,5 @@ With a 32-bit big-endian chunk counter and 4 MiB chunks, the theoretical limit p
 ### 8.1 Stream End & Truncation Verification
 
 A decrypting reader must maintain an expected `chunkIndex` starting at `0`, increment by `1` per chunk, and reject the stream if EOF is reached before encountering a chunk authenticated with `isFinal = 0x01`.
+
+Conversely, if a chunk authenticates with `isFinal = 0x01` and unread bytes still remain in the stream afterwards, the parser must fail closed with `TrailingDataError` to prevent appended-chunk smuggling.
