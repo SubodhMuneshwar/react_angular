@@ -172,3 +172,11 @@ Before encryption into `meta.bin`, metadata is serialized as UTF-8 JSON:
 * `story`: 0 to 10,000 characters.
 * `tags`: up to 12 normalized lowercase tags, max 32 characters each.
 * Total serialized `meta.bin` ciphertext (including 18-byte header and 16-byte tag) must not exceed `65,536` bytes (`64 KiB`).
+
+---
+
+## 10. Recovery Key Encoding Format
+
+* Raw entropy: 32 bytes (`256 bits`) from `crypto.getRandomValues`.
+* Encoded using RFC 4648 Base32 (uppercase, no padding `=`), yielding 52 characters.
+* Displayed in 13 hyphen-separated groups of 4 characters (`XXXX-XXXX-...`) for low-error transcription.
