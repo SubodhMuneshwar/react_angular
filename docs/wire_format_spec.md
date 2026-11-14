@@ -146,3 +146,22 @@ With a 32-bit big-endian chunk counter and 4 MiB chunks, the theoretical limit p
 A decrypting reader must maintain an expected `chunkIndex` starting at `0`, increment by `1` per chunk, and reject the stream if EOF is reached before encountering a chunk authenticated with `isFinal = 0x01`.
 
 Conversely, if a chunk authenticates with `isFinal = 0x01` and unread bytes still remain in the stream afterwards, the parser must fail closed with `TrailingDataError` to prevent appended-chunk smuggling.
+
+---
+
+## 9. Encrypted Metadata (`meta.bin`) Plaintext Schema
+
+Before encryption into `meta.bin`, metadata is serialized as UTF-8 JSON:
+
+```json
+{
+  "schemaVersion": 1,
+  "title": "Evening Coffee Walk",
+  "story": "Rain started halfway back.",
+  "capturedAt": "2026-10-24T18:30:00Z",
+  "author": "Motyaa",
+  "mimeType": "image/jpeg",
+  "originalSize": 3412908,
+  "tags": ["walk", "coffee"]
+}
+```
