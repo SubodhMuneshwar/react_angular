@@ -43,3 +43,11 @@ To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `medi
    - On server startup, the background daemon queries Google Drive for files tagged with `appProperties { status: "committed" }`.
    - If a memory has a committed `meta.bin` on Drive but local SQLite still reads `Uploading` (e.g. server crashed right before the DB commit), SQLite is reconciled to `Committed`.
    - Any Drive files tagged with `status: "pending"` where the last activity is older than 2 hours are pruned from Drive.
+
+---
+
+## 4. Google Cloud OAuth 2.0 Configuration Checklist
+
+1. Enable **Google Drive API** in a dedicated Google Cloud project.
+2. Configure OAuth Consent Screen as **External** and publish status to **In production** prior to generating tokens.
+3. Request only the non-sensitive `https://www.googleapis.com/auth/drive.file` scope.
