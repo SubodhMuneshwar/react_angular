@@ -180,3 +180,5 @@ Before encryption into `meta.bin`, metadata is serialized as UTF-8 JSON:
 * Raw entropy: 32 bytes (`256 bits`) from `crypto.getRandomValues`.
 * Encoded using RFC 4648 Base32 (uppercase, no padding `=`), yielding 52 characters.
 * Displayed in 13 hyphen-separated groups of 4 characters (`XXXX-XXXX-...`) for low-error transcription.
+
+When a user types a recovery key during recovery, input normalization strips spaces and hyphens, uppercases ASCII letters, and validates exact 52-character RFC 4648 alphabet membership before Base32 decoding.
