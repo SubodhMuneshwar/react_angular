@@ -140,3 +140,7 @@ In .NET 10, `Guid.ToByteArray()` uses legacy COM mixed-endian layout for the fir
 ## 8. Chunk Counter Bounds & Nonce Safety
 
 With a 32-bit big-endian chunk counter and 4 MiB chunks, the theoretical limit per file is `2^32 * 4 MiB`, while application policy caps v1 media blobs at `150–200 MB` (~38–50 chunks).
+
+### 8.1 Stream End & Truncation Verification
+
+A decrypting reader must maintain an expected `chunkIndex` starting at `0`, increment by `1` per chunk, and reject the stream if EOF is reached before encountering a chunk authenticated with `isFinal = 0x01`.
