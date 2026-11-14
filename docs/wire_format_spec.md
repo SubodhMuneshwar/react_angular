@@ -182,3 +182,16 @@ Before encryption into `meta.bin`, metadata is serialized as UTF-8 JSON:
 * Displayed in 13 hyphen-separated groups of 4 characters (`XXXX-XXXX-...`) for low-error transcription.
 
 When a user types a recovery key during recovery, input normalization strips spaces and hyphens, uppercases ASCII letters, and validates exact 52-character RFC 4648 alphabet membership before Base32 decoding.
+
+---
+
+## 11. Decoder Error Taxonomy
+
+| Error Code | Trigger Condition |
+| :--- | :--- |
+| `InvalidMagic` | Bytes `0..3` != `MV01` |
+| `UnsupportedVersion` | Byte `4` != `0x01` |
+| `InvalidChunkSize` | Bytes `6..9` != `4,194,304` |
+| `AuthenticationFailed` | Web Crypto / .NET `AesGcm` tag mismatch |
+| `UnexpectedEof` | Stream ended before `isFinal == 1` chunk |
+| `TrailingData` | Extra bytes found after `isFinal == 1` chunk |
