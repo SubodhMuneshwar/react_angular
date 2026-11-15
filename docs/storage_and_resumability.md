@@ -51,3 +51,4 @@ To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `medi
 1. Enable **Google Drive API** in a dedicated Google Cloud project.
 2. Configure OAuth Consent Screen as **External** and publish status to **In production** prior to generating tokens.
 3. Request only the non-sensitive `https://www.googleapis.com/auth/drive.file` scope.
+4. Download the Desktop OAuth client JSON outside the Git working tree (`%USERPROFILE%\.mocuto-vault\client_secret.json` on Windows, `/etc/mocuto-vault/` on Linux VPS with `0600` permissions).
