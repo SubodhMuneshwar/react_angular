@@ -52,3 +52,9 @@ To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `medi
 2. Configure OAuth Consent Screen as **External** and publish status to **In production** prior to generating tokens.
 3. Request only the non-sensitive `https://www.googleapis.com/auth/drive.file` scope.
 4. Download the Desktop OAuth client JSON outside the Git working tree (`%USERPROFILE%\.mocuto-vault\client_secret.json` on Windows, `/etc/mocuto-vault/` on Linux VPS with `0600` permissions).
+
+---
+
+## 5. App-Owned Vault Folder Discovery
+
+On startup, the backend queries Drive for `mimeType = 'application/vnd.google-apps.folder' and trashed = false` with `appProperties has { key='vaultRoot' and value='mocuto-v1' }`. If none exists, it creates the folder once and persists its `folderId`.
