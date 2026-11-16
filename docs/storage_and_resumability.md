@@ -81,3 +81,12 @@ Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
 * `ResumableUpload.ChunkSize` must be a multiple of `256 KiB` (`262,144` bytes).
 * Recommended server setting: `4 MiB` (`4,194,304` bytes) or `8 MiB` per Drive upload request.
 * If Google returns `500`, `502`, `503`, `504`, or `429`, resume from the last acknowledged byte range using exponential backoff with jitter.
+
+### 7.1 Exponential Backoff Schedule
+
+| Attempt | Base Delay | Jitter | Max Wait |
+| :--- | :--- | :--- | :--- |
+| 1 | `500 ms` | `±150 ms` | `650 ms` |
+| 2 | `1.5 s` | `±400 ms` | `1.9 s` |
+| 3 | `4.0 s` | `±1.0 s` | `5.0 s` |
+| 4 | `10.0 s` | `±2.0 s` | `12.0 s` |
