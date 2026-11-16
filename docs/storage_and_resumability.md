@@ -58,3 +58,5 @@ To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `medi
 ## 5. App-Owned Vault Folder Discovery
 
 On startup, the backend queries Drive for `mimeType = 'application/vnd.google-apps.folder' and trashed = false` with `appProperties has { key='vaultRoot' and value='mocuto-v1' }`. If none exists, it creates the folder once and persists its `folderId`.
+
+If multiple folders match `vaultRoot='mocuto-v1'` (for example after manual copying), startup logs a critical configuration error and refuses automatic writes until the operator pins the canonical `VAULT_DRIVE_FOLDER_ID`.
