@@ -60,3 +60,16 @@ To ensure atomicity across the 3 files belonging to a memory (`thumb.bin`, `medi
 On startup, the backend queries Drive for `mimeType = 'application/vnd.google-apps.folder' and trashed = false` with `appProperties has { key='vaultRoot' and value='mocuto-v1' }`. If none exists, it creates the folder once and persists its `folderId`.
 
 If multiple folders match `vaultRoot='mocuto-v1'` (for example after manual copying), startup logs a critical configuration error and refuses automatic writes until the operator pins the canonical `VAULT_DRIVE_FOLDER_ID`.
+
+---
+
+## 6. Drive `appProperties` Schema
+
+Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
+
+| Key | Example Value | Purpose |
+| :--- | :--- | :--- |
+| `memoryId` | `550e8400-e29b-41d4-a716-446655440000` | Links blob to memory UUID |
+| `role` | `thumb` \| `media` \| `meta` | Identifies blob role |
+| `status` | `pending` \| `committed` | Two-phase Drive commit state |
+| `v` | `1` | Schema version |
