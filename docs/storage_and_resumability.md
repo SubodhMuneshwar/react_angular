@@ -73,3 +73,11 @@ Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
 | `role` | `thumb` \| `media` \| `meta` | Identifies blob role |
 | `status` | `pending` \| `committed` | Two-phase Drive commit state |
 | `v` | `1` | Schema version |
+
+---
+
+## 7. Drive Resumable Upload Parameters
+
+* `ResumableUpload.ChunkSize` must be a multiple of `256 KiB` (`262,144` bytes).
+* Recommended server setting: `4 MiB` (`4,194,304` bytes) or `8 MiB` per Drive upload request.
+* If Google returns `500`, `502`, `503`, `504`, or `429`, resume from the last acknowledged byte range using exponential backoff with jitter.
