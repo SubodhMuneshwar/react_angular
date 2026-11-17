@@ -90,3 +90,20 @@ Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
 | 2 | `1.5 s` | `±400 ms` | `1.9 s` |
 | 3 | `4.0 s` | `±1.0 s` | `5.0 s` |
 | 4 | `10.0 s` | `±2.0 s` | `12.0 s` |
+
+---
+
+## 8. Temp-Disk Staging Layout
+
+```text
+{TEMP_STAGING_ROOT}/
+  └── {memoryId}/
+        ├── thumb/
+        │     └── 0.part
+        ├── meta/
+        │     └── 0.part
+        └── media/
+              ├── 0.part
+              ├── 1.part
+              └── ...
+```
