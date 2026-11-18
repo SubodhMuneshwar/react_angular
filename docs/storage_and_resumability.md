@@ -125,3 +125,10 @@ When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.
 * Cached under `{DATA_ROOT}/cache/thumbs/{memoryId}_{version}.bin`.
 * Bounded by a configurable max size (default `512 MB`) with LRU eviction based on last-access timestamp.
 * Contains strictly `MV01` ciphertext—never decrypted bytes.
+
+---
+
+## 10. Two-Step Deletion & Trash Retention
+
+* `DELETE /api/memories/{id}` marks the SQLite record `DeletedAt = UtcNow` and sets `Trashed = true` on all 3 Drive blobs.
+* A daily background job permanently deletes Drive blobs whose `DeletedAt` is older than `30 days` (configurable via `TRASH_RETENTION_DAYS`).
