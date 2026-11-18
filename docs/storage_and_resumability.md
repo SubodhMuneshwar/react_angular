@@ -113,3 +113,9 @@ Each incoming `PUT /api/memories/{id}/blobs/{role}/chunks/{n}` writes first to `
 During `POST /api/memories/{id}/commit`, the server checks that chunks `0 .. expectedCount - 1` all exist with zero gaps, verifies Chunk `0` starts with magic `MV01`, and rejects the commit with `400 Bad Request` if any index is missing.
 
 When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.part, 1.part, ...}` sequentially from disk so a 180 MB video does not require duplicating another 180 MB merged file on temp disk.
+
+---
+
+## 9. Ciphertext Range Downloads
+
+`GET /api/memories/{id}/blobs/media` accepts standard `Range: bytes=start-end` headers and forwards the byte range to Google Drive's media download request, returning `206 Partial Content` with `Accept-Ranges: bytes` and `Content-Range`.
