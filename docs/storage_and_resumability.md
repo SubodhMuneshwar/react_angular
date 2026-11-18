@@ -107,3 +107,5 @@ Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
               ├── 1.part
               └── ...
 ```
+
+Each incoming `PUT /api/memories/{id}/blobs/{role}/chunks/{n}` writes first to `{n}.part.tmp`, flushes to disk, verifies byte length `<= 4,194,338` bytes, and atomically renames to `{n}.part` so interrupted requests never leave half-written chunk files.
