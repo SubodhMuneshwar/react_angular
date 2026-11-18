@@ -111,3 +111,5 @@ Google Drive limits each `appProperties` key-value entry to 124 bytes in UTF-8.
 Each incoming `PUT /api/memories/{id}/blobs/{role}/chunks/{n}` writes first to `{n}.part.tmp`, flushes to disk, verifies byte length `<= 4,194,338` bytes, and atomically renames to `{n}.part` so interrupted requests never leave half-written chunk files.
 
 During `POST /api/memories/{id}/commit`, the server checks that chunks `0 .. expectedCount - 1` all exist with zero gaps, verifies Chunk `0` starts with magic `MV01`, and rejects the commit with `400 Bad Request` if any index is missing.
+
+When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.part, 1.part, ...}` sequentially from disk so a 180 MB video does not require duplicating another 180 MB merged file on temp disk.
