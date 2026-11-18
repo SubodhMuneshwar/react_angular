@@ -119,3 +119,9 @@ When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.
 ## 9. Ciphertext Range Downloads
 
 `GET /api/memories/{id}/blobs/media` accepts standard `Range: bytes=start-end` headers and forwards the byte range to Google Drive's media download request, returning `206 Partial Content` with `Accept-Ranges: bytes` and `Content-Range`.
+
+### 9.1 Encrypted Thumbnail Disk Cache
+
+* Cached under `{DATA_ROOT}/cache/thumbs/{memoryId}_{version}.bin`.
+* Bounded by a configurable max size (default `512 MB`) with LRU eviction based on last-access timestamp.
+* Contains strictly `MV01` ciphertext—never decrypted bytes.
