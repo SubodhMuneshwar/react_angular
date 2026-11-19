@@ -132,3 +132,9 @@ When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.
 
 * `DELETE /api/memories/{id}` marks the SQLite record `DeletedAt = UtcNow` and sets `Trashed = true` on all 3 Drive blobs.
 * A daily background job permanently deletes Drive blobs whose `DeletedAt` is older than `30 days` (configurable via `TRASH_RETENTION_DAYS`).
+
+---
+
+## 11. Versioned `vault.json` Updates
+
+Whenever credentials rotate via `PUT /api/vault/credentials`, the server copies the existing `vault.json` on Drive to `vault.v{previousVersion}.json` before uploading the updated `vault.json`, preserving rollback history if a rotation is interrupted.
