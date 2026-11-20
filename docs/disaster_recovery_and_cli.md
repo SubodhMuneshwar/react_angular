@@ -48,3 +48,13 @@ This drill proves that the local server and SQLite index are disposable caches, 
    - All memories tagged `appProperties { status: "committed" }` are scanned.
    - Each `meta.bin` is downloaded and its encrypted payload is cached into the fresh SQLite index.
    - The web app is restarted, unlocked with the passphrase, and all memories load with zero data loss.
+
+---
+
+## 3. Offline Recovery Kit Contents
+
+Both users should store a copy of the Offline Recovery Kit in a password manager or printed safe:
+
+1. The 52-character grouped Base32 **256-bit Recovery Key**.
+2. A downloaded copy of `vault.json` (updated after initial setup).
+3. Instructions for running `tools/decrypt-vault` against a Google Takeout or synced Drive folder.
