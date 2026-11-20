@@ -58,3 +58,6 @@ Both users should store a copy of the Offline Recovery Kit in a password manager
 1. The 52-character grouped Base32 **256-bit Recovery Key**.
 2. A downloaded copy of `vault.json` (updated after initial setup).
 3. Instructions for running `tools/decrypt-vault` against a Google Takeout or synced Drive folder.
+
+> [!NOTE]
+> In the Recovery Kit, only the **Passphrase** and **256-bit Recovery Key** are secret. `vault.json` holds public salts, KDF parameters, wrapped DEKs, and auth hashes, though keeping them together simplifies offline recovery.
