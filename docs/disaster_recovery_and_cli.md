@@ -61,3 +61,14 @@ Both users should store a copy of the Offline Recovery Kit in a password manager
 
 > [!NOTE]
 > In the Recovery Kit, only the **Passphrase** and **256-bit Recovery Key** are secret. `vault.json` holds public salts, KDF parameters, wrapped DEKs, and auth hashes, though keeping them together simplifies offline recovery.
+
+---
+
+## 4. Decrypt CLI Flags & Options
+
+| Flag | Required | Description |
+| :--- | :--- | :--- |
+| `--vault-dir <path>` | Yes | Path to local folder containing `vault.json` and `*.bin` blobs |
+| `--out <path>` | Yes (unless `--verify-only`) | Destination folder for decrypted memories |
+| `--verify-only` | No | Verifies canary, headers, and every chunk's GCM tag without writing plaintext files |
+| `--recovery` | No | Prompts for the Base32 Recovery Key instead of the passphrase |
