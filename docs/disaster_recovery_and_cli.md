@@ -87,3 +87,11 @@ Because `title` comes from decrypted JSON, the CLI strips path-traversal sequenc
 * `1`: Invalid CLI arguments or missing `vault.json`.
 * `2`: Passphrase or Recovery Key failed canary verification.
 * `3`: One or more memory blobs failed `MV01` header or `AES-GCM` tag authentication.
+
+---
+
+## 5. Operational Runbook: Rotating Google OAuth Credentials
+
+If the VPS environment secrets ever need rotation:
+
+1. Revoke the old refresh token in Google Account -> Security -> Third-party apps, or rotate the client secret in Google Cloud Console *(keep the **same OAuth Client ID** so `drive.file` access to app-created files is preserved!)*.
