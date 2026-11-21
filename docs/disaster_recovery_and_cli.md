@@ -121,3 +121,9 @@ Once per quarter, sync or download the `/Encrypted_Vault/` folder from Google Dr
 | Restore `vault.json` | Passphrase and Recovery Key hashes match prior state |
 | Scan committed memories | Count and total bytes match pre-wipe `/api/stats` |
 | Unlock in browser | Titles, thumbnails, full videos, and voice notes decrypt identically |
+
+---
+
+## 9. Full Vault Re-Key Procedure (Compromised Passphrase + Ciphertext)
+
+If an old passphrase ever leaks publicly alongside a copy of old ciphertexts, use the client-driven **Full Re-Key** tool: it generates a fresh `DEK`, downloads and decrypts each memory in the worker, re-encrypts with new `MV01` prefixes, uploads new blobs, and purges old Drive revisions.
