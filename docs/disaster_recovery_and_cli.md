@@ -102,3 +102,10 @@ If the VPS environment secrets ever need rotation:
 ## 6. Protecting Against Google Account Lockout
 
 Once per quarter, sync or download the `/Encrypted_Vault/` folder from Google Drive onto an external drive or secondary cloud bucket, then run `decrypt-vault --verify-only` to confirm every ciphertext chunk is intact.
+
+---
+
+## 7. `rebuild-index` Edge Cases
+
+* **Missing `meta.bin`**: Logged as an incomplete/uncommitted upload and skipped (not exposed in gallery).
+* **Missing `thumb.bin` with valid `meta.bin` + `media.bin`**: Indexed with `HasThumb = false` so the client can still view the memory and regenerate a thumbnail.
