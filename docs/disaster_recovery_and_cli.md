@@ -80,3 +80,10 @@ The CLI never accepts passphrases or recovery keys as command-line arguments (wh
 ### 4.2 Exported File & Path Sanitization
 
 Because `title` comes from decrypted JSON, the CLI strips path-traversal sequences (`..`, `/`, `\`, `:`), control characters, and Windows reserved names (`CON`, `NUL`, `AUX`) before creating `{yyyy-MM-dd}_{safeTitle}/` output directories.
+
+### 4.3 CLI Exit Codes
+
+* `0`: All memories verified and exported cleanly.
+* `1`: Invalid CLI arguments or missing `vault.json`.
+* `2`: Passphrase or Recovery Key failed canary verification.
+* `3`: One or more memory blobs failed `MV01` header or `AES-GCM` tag authentication.
