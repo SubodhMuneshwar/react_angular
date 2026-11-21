@@ -127,3 +127,5 @@ Once per quarter, sync or download the `/Encrypted_Vault/` folder from Google Dr
 ## 9. Full Vault Re-Key Procedure (Compromised Passphrase + Ciphertext)
 
 If an old passphrase ever leaks publicly alongside a copy of old ciphertexts, use the client-driven **Full Re-Key** tool: it generates a fresh `DEK`, downloads and decrypts each memory in the worker, re-encrypts with new `MV01` prefixes, uploads new blobs, and purges old Drive revisions.
+
+For routine passphrase changes where no breach occurred, standard credential rotation (`PUT /api/vault/credentials`) only re-wraps the existing `DEK` and completes in a single atomic request.
