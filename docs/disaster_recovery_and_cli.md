@@ -95,3 +95,4 @@ Because `title` comes from decrypted JSON, the CLI strips path-traversal sequenc
 If the VPS environment secrets ever need rotation:
 
 1. Revoke the old refresh token in Google Account -> Security -> Third-party apps, or rotate the client secret in Google Cloud Console *(keep the **same OAuth Client ID** so `drive.file` access to app-created files is preserved!)*.
+2. **Critical `drive.file` Rule**: Never delete the OAuth Client ID itself! Under `drive.file`, permissions are bound to the numeric Google Cloud Project / Client ID that created the folder and blobs. Rotating the client *secret* or *refresh token* on the existing Client ID preserves full file access.
