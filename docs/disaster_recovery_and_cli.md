@@ -76,3 +76,7 @@ Both users should store a copy of the Offline Recovery Kit in a password manager
 ### 4.1 Zero Secret Leakage in Shell History
 
 The CLI never accepts passphrases or recovery keys as command-line arguments (which leak via `ps` and `.bash_history` / PowerShell history). It reads secrets interactively from stdin with echo disabled.
+
+### 4.2 Exported File & Path Sanitization
+
+Because `title` comes from decrypted JSON, the CLI strips path-traversal sequences (`..`, `/`, `\`, `:`), control characters, and Windows reserved names (`CON`, `NUL`, `AUX`) before creating `{yyyy-MM-dd}_{safeTitle}/` output directories.
