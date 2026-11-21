@@ -109,3 +109,4 @@ Once per quarter, sync or download the `/Encrypted_Vault/` folder from Google Dr
 
 * **Missing `meta.bin`**: Logged as an incomplete/uncommitted upload and skipped (not exposed in gallery).
 * **Missing `thumb.bin` with valid `meta.bin` + `media.bin`**: Indexed with `HasThumb = false` so the client can still view the memory and regenerate a thumbnail.
+* **Duplicate committed role blobs for same `memoryId`**: `rebuild-index` selects the blob whose Drive `modifiedTime` matches the latest committed `meta.bin` generation and logs a warning for manual inspection.
