@@ -19,3 +19,28 @@ PRAGMA temp_store = MEMORY;
 ### 1.1 WAL Checkpointing & Safe Backups
 
 Never copy `vault.db` directly from the filesystem while connections are open. Snapshot jobs run `PRAGMA wal_checkpoint(PASSIVE);` followed by `VACUUM INTO '/tmp/snapshot.sqlite';` to produce a self-contained, consistent single-file snapshot.
+
+---
+
+## 2. Table: `vault_config` (Singleton Row `id = 1`)
+
+```sql
+CREATE TABLE vault_config (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    format_version INTEGER NOT NULL,
+    vault_version INTEGER NOT NULL DEFAULT 1,
+    kdf_name TEXT NOT NULL,
+    kdf_iterations INTEGER NOT NULL,
+    salt_b64 TEXT NOT NULL,
+    wrapped_dek_b64 TEXT NOT NULL,
+    wrapped_dek_nonce_b64 TEXT NOT NULL,
+    wrapped_dek_rec_b64 TEXT NOT NULL,
+    wrapped_dek_rec_nonce_b64 TEXT NOT NULL,
+    canary_cipher_b64 TEXT NOT NULL,
+    canary_nonce_b64 TEXT NOT NULL,
+    auth_hash_b64 TEXT NOT NULL,
+    rec_auth_hash_b64 TEXT NOT NULL,
+    drive_file_id TEXT,
+    updated_at TEXT NOT NULL
+);
+```
