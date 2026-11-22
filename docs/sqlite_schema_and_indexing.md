@@ -15,3 +15,7 @@ PRAGMA foreign_keys = ON;
 PRAGMA busy_timeout = 5000;
 PRAGMA temp_store = MEMORY;
 ```
+
+### 1.1 WAL Checkpointing & Safe Backups
+
+Never copy `vault.db` directly from the filesystem while connections are open. Snapshot jobs run `PRAGMA wal_checkpoint(PASSIVE);` followed by `VACUUM INTO '/tmp/snapshot.sqlite';` to produce a self-contained, consistent single-file snapshot.
