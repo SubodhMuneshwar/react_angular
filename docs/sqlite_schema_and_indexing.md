@@ -44,3 +44,5 @@ CREATE TABLE vault_config (
     updated_at TEXT NOT NULL
 );
 ```
+
+The `CHECK (id = 1)` constraint guarantees at the database engine level that at most one vault record can ever exist, reinforcing the one-time `POST /api/vault/init` check against race conditions.
