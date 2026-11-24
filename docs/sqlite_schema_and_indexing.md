@@ -46,3 +46,21 @@ CREATE TABLE vault_config (
 ```
 
 The `CHECK (id = 1)` constraint guarantees at the database engine level that at most one vault record can ever exist, reinforcing the one-time `POST /api/vault/init` check against race conditions.
+
+---
+
+## 3. Table: `memories`
+
+```sql
+CREATE TABLE memories (
+    memory_id TEXT PRIMARY KEY,
+    version INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL CHECK (status IN ('Pending', 'Uploading', 'Committed', 'Failed', 'Trashed')),
+    encrypted_meta BLOB,
+    total_ciphertext_bytes INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    last_activity_at TEXT NOT NULL,
+    deleted_at TEXT
+);
+```
