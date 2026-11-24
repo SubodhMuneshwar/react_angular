@@ -64,3 +64,15 @@ CREATE TABLE memories (
     deleted_at TEXT
 );
 ```
+
+### 3.1 Pagination & Sweep Indexes
+
+```sql
+CREATE INDEX idx_memories_committed_cursor
+    ON memories (created_at DESC, memory_id DESC)
+    WHERE status = 'Committed';
+
+CREATE INDEX idx_memories_pending_activity
+    ON memories (status, last_activity_at)
+    WHERE status IN ('Pending', 'Uploading');
+```
