@@ -78,3 +78,19 @@ CREATE INDEX idx_memories_pending_activity
 ```
 
 Keyset pagination (`WHERE status = 'Committed' AND (created_at, memory_id) < (@cursorCreatedAt, @cursorId) ORDER BY created_at DESC, memory_id DESC LIMIT @limit`) avoids `OFFSET` scans and guarantees stable pages even when new memories are uploaded.
+
+---
+
+## 4. Table: `memory_blobs`
+
+```sql
+CREATE TABLE memory_blobs (
+    memory_id TEXT NOT NULL REFERENCES memories(memory_id) ON DELETE CASCADE,
+    role TEXT NOT NULL CHECK (role IN ('thumb', 'media', 'meta')),
+    drive_file_id TEXT NOT NULL,
+    ciphertext_bytes INTEGER NOT NULL,
+    chunk_count INTEGER NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (memory_id, role)
+);
+```
