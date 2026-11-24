@@ -76,3 +76,5 @@ CREATE INDEX idx_memories_pending_activity
     ON memories (status, last_activity_at)
     WHERE status IN ('Pending', 'Uploading');
 ```
+
+Keyset pagination (`WHERE status = 'Committed' AND (created_at, memory_id) < (@cursorCreatedAt, @cursorId) ORDER BY created_at DESC, memory_id DESC LIMIT @limit`) avoids `OFFSET` scans and guarantees stable pages even when new memories are uploaded.
