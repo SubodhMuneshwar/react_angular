@@ -94,3 +94,18 @@ CREATE TABLE memory_blobs (
     PRIMARY KEY (memory_id, role)
 );
 ```
+
+---
+
+## 5. Table: `staged_chunks`
+
+```sql
+CREATE TABLE staged_chunks (
+    memory_id TEXT NOT NULL REFERENCES memories(memory_id) ON DELETE CASCADE,
+    role TEXT NOT NULL CHECK (role IN ('thumb', 'media', 'meta')),
+    chunk_index INTEGER NOT NULL CHECK (chunk_index >= 0),
+    byte_length INTEGER NOT NULL CHECK (byte_length > 0),
+    staged_at TEXT NOT NULL,
+    PRIMARY KEY (memory_id, role, chunk_index)
+);
+```
