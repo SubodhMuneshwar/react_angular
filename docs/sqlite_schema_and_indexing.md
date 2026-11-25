@@ -109,3 +109,5 @@ CREATE TABLE staged_chunks (
     PRIMARY KEY (memory_id, role, chunk_index)
 );
 ```
+
+If a mobile client retries `PUT .../chunks/{n}` due to a dropped response, `INSERT INTO staged_chunks ... ON CONFLICT(memory_id, role, chunk_index) DO UPDATE` overwrites the staged file and updates `byte_length` and `last_activity_at` cleanly.
