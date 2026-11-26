@@ -124,3 +124,6 @@ CREATE TABLE sessions (
     last_seen_at TEXT NOT NULL
 );
 ```
+
+> [!IMPORTANT]
+> Raw session cookie values are never stored in SQLite. Only `SHA-256(cookieToken)` is stored in `session_id_hash`, so a leaked database snapshot cannot be replayed to hijack an active browser session.
