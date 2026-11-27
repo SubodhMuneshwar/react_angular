@@ -145,3 +145,18 @@ WHERE memory_id = @id AND version = @expectedVersion AND status = 'Committed';
 ```
 
 If `rowsAffected == 0`, the endpoint returns `409 Conflict` with the latest `ETag`.
+
+---
+
+## 8. Memory Lifecycle State Machine
+
+```mermaid
+stateDiagram-v2
+    [*] --> Pending: POST /api/memories
+    Pending --> Uploading: POST /commit (202)
+    Pending --> Failed: Abort or 2h Inactivity Sweep
+    Uploading --> Committed: meta.bin Committed on Drive
+    Uploading --> Failed: Permanent Drive Error
+    Committed --> Trashed: DELETE /api/memories/{id}
+    Trashed --> [*]: 30-Day Purge
+```
