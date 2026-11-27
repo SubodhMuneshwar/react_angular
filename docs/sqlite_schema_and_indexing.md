@@ -160,3 +160,16 @@ stateDiagram-v2
     Committed --> Trashed: DELETE /api/memories/{id}
     Trashed --> [*]: 30-Day Purge
 ```
+
+---
+
+## 9. Fast `/api/stats` Query
+
+```sql
+SELECT
+    COUNT(*) AS total_memories,
+    COALESCE(SUM(total_ciphertext_bytes), 0) AS total_storage_bytes,
+    MIN(created_at) AS first_upload_timestamp
+FROM memories
+WHERE status = 'Committed';
+```
