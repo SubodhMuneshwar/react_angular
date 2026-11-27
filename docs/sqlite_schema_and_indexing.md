@@ -173,3 +173,9 @@ SELECT
 FROM memories
 WHERE status = 'Committed';
 ```
+
+---
+
+## 10. Lightweight Schema Migrations
+
+Schema migrations run inside an immediate transaction (`BEGIN IMMEDIATE`) on startup, checking `PRAGMA user_version` and applying numbered forward SQL migrations idempotently without requiring heavy ORM runtime overhead.
