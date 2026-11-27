@@ -129,3 +129,19 @@ CREATE TABLE sessions (
 > Raw session cookie values are never stored in SQLite. Only `SHA-256(cookieToken)` is stored in `session_id_hash`, so a leaked database snapshot cannot be replayed to hijack an active browser session.
 
 Before uploading a `VACUUM INTO` snapshot to Google Drive, the snapshot job clears the temporary copy's `sessions` and `staged_chunks` tables so cloud backups hold only durable vault and memory ciphertext records.
+
+---
+
+## 7. Optimistic Concurrency (`If-Match`)
+
+Metadata updates execute:
+
+```sql
+UPDATE memories
+SET encrypted_meta = @meta,
+    version = version + 1,
+    updated_at = @now
+WHERE memory_id = @id AND version = @expectedVersion AND status = 'Committed';
+```
+
+If `rowsAffected == 0`, the endpoint returns `409 Conflict` with the latest `ETag`.
