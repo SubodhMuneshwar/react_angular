@@ -127,3 +127,5 @@ CREATE TABLE sessions (
 
 > [!IMPORTANT]
 > Raw session cookie values are never stored in SQLite. Only `SHA-256(cookieToken)` is stored in `session_id_hash`, so a leaked database snapshot cannot be replayed to hijack an active browser session.
+
+Before uploading a `VACUUM INTO` snapshot to Google Drive, the snapshot job clears the temporary copy's `sessions` and `staged_chunks` tables so cloud backups hold only durable vault and memory ciphertext records.
