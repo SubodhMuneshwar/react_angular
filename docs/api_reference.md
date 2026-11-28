@@ -108,3 +108,19 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
 ## 9. `GET /api/memories/{id}/blobs/{role}/chunks`
 
 Returns `{ "role": "media", "stagedChunkIndices": [0, 1, 2], "totalStagedBytes": 12582978 }` so interrupted browser uploads can skip completed chunks.
+
+---
+
+## 10. `POST /api/memories/{id}/commit`
+
+* **Request Body**:
+```json
+{
+  "blobs": {
+    "meta":  { "chunkCount": 1, "totalBytes": 412 },
+    "thumb": { "chunkCount": 1, "totalBytes": 28410 },
+    "media": { "chunkCount": 3, "totalBytes": 10485912 }
+  }
+}
+```
+* **Response**: `202 Accepted` `{ "memoryId": "...", "status": "Uploading" }`.
