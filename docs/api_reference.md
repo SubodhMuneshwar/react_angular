@@ -59,3 +59,27 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
 * **Headers**: `X-Vault-CSRF: 1`, `If-Match: "<vaultVersion>"`
 * **Body**: Supplies `currentAuthKey` (primary or recovery), new `salt`, `kdfParams`, `wrappedDek`, `wrappedDekNonce`, and `newAuthHash`.
 * **Responses**: `200 OK` (returns incremented `vaultVersion`), `401 Unauthorized`, or `412 Precondition Failed` / `409 Conflict`.
+
+---
+
+## 6. `GET /api/memories`
+
+* **Query Params**: `cursor` (optional opaque token), `limit` (1..100, default `50`).
+* **200 OK**:
+
+```json
+{
+  "items": [
+    {
+      "memoryId": "550e8400-e29b-41d4-a716-446655440000",
+      "version": 1,
+      "createdAt": "2026-10-25T14:22:10Z",
+      "hasThumb": true,
+      "mediaCiphertextBytes": 8421902,
+      "mediaChunkCount": 3,
+      "encryptedMetaB64": "TVYwMQEDAEAA..."
+    }
+  ],
+  "nextCursor": null
+}
+```
