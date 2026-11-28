@@ -31,3 +31,13 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
   "canaryNonce": "base64..."
 }
 ```
+
+---
+
+## 3. `POST /api/vault/init`
+
+* **Required Header**: `X-Setup-Token: <VAULT_SETUP_TOKEN>`
+* **Responses**:
+  - `201 Created`: Vault persisted to Drive `vault.json` and local SQLite.
+  - `401 Unauthorized`: Invalid setup token (compared via `FixedTimeEquals`).
+  - `409 Conflict`: Vault already initialized.
