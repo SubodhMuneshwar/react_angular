@@ -102,3 +102,9 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
   - If `role == meta`, `n` must be `0` and body length `34 .. 65,536` bytes.
   - If `n == 0`, body length must be `34 .. 4,194,338` bytes and start with `MV01`.
   - If `n > 0`, body length must be `17 .. 4,194,320` bytes.
+
+---
+
+## 9. `GET /api/memories/{id}/blobs/{role}/chunks`
+
+Returns `{ "role": "media", "stagedChunkIndices": [0, 1, 2], "totalStagedBytes": 12582978 }` so interrupted browser uploads can skip completed chunks.
