@@ -8,3 +8,26 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
 
 * **Session Cookie**: `__Host-vault-session=<opaque-256bit-base64url>; Path=/; Secure; HttpOnly; SameSite=Strict`
 * **CSRF Header**: Every `POST`, `PUT`, and `DELETE` on authenticated routes must include `X-Vault-CSRF: 1`. Missing headers return `403 Forbidden`.
+
+---
+
+## 2. `GET /api/vault/canary`
+
+* **Auth**: Public (per-IP rate limit: 30 req / min).
+* **200 OK** when initialized, or **404 Not Found** (`{ "initialized": false }`) before initial setup:
+
+```json
+{
+  "initialized": true,
+  "formatVersion": 1,
+  "vaultVersion": 1,
+  "kdfParams": { "name": "PBKDF2-SHA256", "iterations": 600000 },
+  "salt": "base64...",
+  "wrappedDek": "base64...",
+  "wrappedDekNonce": "base64...",
+  "wrappedDekRecovery": "base64...",
+  "wrappedDekRecoveryNonce": "base64...",
+  "canaryCipher": "base64...",
+  "canaryNonce": "base64..."
+}
+```
