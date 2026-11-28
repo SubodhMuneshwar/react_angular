@@ -83,3 +83,11 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
   "nextCursor": null
 }
 ```
+
+---
+
+## 7. `POST /api/memories`
+
+* **Headers**: `X-Vault-CSRF: 1`
+* **201 Created**: `{ "memoryId": "<uuid>", "version": 1, "status": "Pending", "maxChunkPlaintextBytes": 4194304 }`
+* **429 Too Many Requests**: Returned if session already has 3 active `Pending`/`Uploading` memories.
