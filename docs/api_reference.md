@@ -41,3 +41,13 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
   - `201 Created`: Vault persisted to Drive `vault.json` and local SQLite.
   - `401 Unauthorized`: Invalid setup token (compared via `FixedTimeEquals`).
   - `409 Conflict`: Vault already initialized.
+
+---
+
+## 4. `POST /api/vault/login`
+
+* **Request Body**: `{ "authKey": "<base64-32-bytes>", "mode": "primary" | "recovery" }`
+* **Responses**:
+  - `200 OK`: Sets `__Host-vault-session` cookie and returns `{ "expiresAt": "..." }`.
+  - `401 Unauthorized`: Auth hash mismatch.
+  - `429 Too Many Requests`: Includes `Retry-After` seconds header.
