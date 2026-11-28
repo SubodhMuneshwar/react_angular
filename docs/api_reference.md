@@ -91,3 +91,14 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
 * **Headers**: `X-Vault-CSRF: 1`
 * **201 Created**: `{ "memoryId": "<uuid>", "version": 1, "status": "Pending", "maxChunkPlaintextBytes": 4194304 }`
 * **429 Too Many Requests**: Returned if session already has 3 active `Pending`/`Uploading` memories.
+
+---
+
+## 8. `PUT /api/memories/{id}/blobs/{role}/chunks/{n}`
+
+* **Content-Type**: `application/octet-stream`
+* **Validation**:
+  - `role` in `thumb`, `media`, `meta`; `n >= 0`.
+  - If `role == meta`, `n` must be `0` and body length `34 .. 65,536` bytes.
+  - If `n == 0`, body length must be `34 .. 4,194,338` bytes and start with `MV01`.
+  - If `n > 0`, body length must be `17 .. 4,194,320` bytes.
