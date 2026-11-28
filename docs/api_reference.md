@@ -51,3 +51,11 @@ Detailed request/response contracts, status codes, headers, and ProblemDetails e
   - `200 OK`: Sets `__Host-vault-session` cookie and returns `{ "expiresAt": "..." }`.
   - `401 Unauthorized`: Auth hash mismatch.
   - `429 Too Many Requests`: Includes `Retry-After` seconds header.
+
+---
+
+## 5. `PUT /api/vault/credentials`
+
+* **Headers**: `X-Vault-CSRF: 1`, `If-Match: "<vaultVersion>"`
+* **Body**: Supplies `currentAuthKey` (primary or recovery), new `salt`, `kdfParams`, `wrappedDek`, `wrappedDekNonce`, and `newAuthHash`.
+* **Responses**: `200 OK` (returns incremented `vaultVersion`), `401 Unauthorized`, or `412 Precondition Failed` / `409 Conflict`.
