@@ -130,3 +130,9 @@ Returns `{ "role": "media", "stagedChunkIndices": [0, 1, 2], "totalStagedBytes":
 ## 11. `GET /api/memories/{id}/status`
 
 Returns `{ "memoryId": "...", "status": "Uploading", "uploadedRoles": ["thumb"] }`. Once `status == "Committed"`, also includes `version` and `createdAt`.
+
+---
+
+## 12. `DELETE /api/memories/{id}/abort`
+
+Allowed only while `status == "Pending"`. Deletes all staged `.part` files on temp disk, removes the `Pending` row from SQLite, and returns `204 No Content`.
