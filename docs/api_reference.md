@@ -124,3 +124,9 @@ Returns `{ "role": "media", "stagedChunkIndices": [0, 1, 2], "totalStagedBytes":
 }
 ```
 * **Response**: `202 Accepted` `{ "memoryId": "...", "status": "Uploading" }`.
+
+---
+
+## 11. `GET /api/memories/{id}/status`
+
+Returns `{ "memoryId": "...", "status": "Uploading", "uploadedRoles": ["thumb"] }`. Once `status == "Committed"`, also includes `version` and `createdAt`.
