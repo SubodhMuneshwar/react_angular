@@ -136,3 +136,11 @@ Returns `{ "memoryId": "...", "status": "Uploading", "uploadedRoles": ["thumb"] 
 ## 12. `DELETE /api/memories/{id}/abort`
 
 Allowed only while `status == "Pending"`. Deletes all staged `.part` files on temp disk, removes the `Pending` row from SQLite, and returns `204 No Content`.
+
+---
+
+## 13. `GET /api/memories/{id}/blobs/{role}`
+
+* Returns `application/octet-stream` with `X-Content-Type-Options: nosniff`.
+* For `role == thumb`, sets `Cache-Control: private, max-age=31536000, immutable` and `ETag: "{id}-v{version}-thumb"`.
+* For `role == media`, supports `Range: bytes=start-end` (`206 Partial Content`).
