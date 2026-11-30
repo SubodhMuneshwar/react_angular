@@ -144,3 +144,11 @@ Allowed only while `status == "Pending"`. Deletes all staged `.part` files on te
 * Returns `application/octet-stream` with `X-Content-Type-Options: nosniff`.
 * For `role == thumb`, sets `Cache-Control: private, max-age=31536000, immutable` and `ETag: "{id}-v{version}-thumb"`.
 * For `role == media`, supports `Range: bytes=start-end` (`206 Partial Content`).
+
+---
+
+## 14. `PUT /api/memories/{id}`
+
+* **Headers**: `X-Vault-CSRF: 1`, `If-Match: "<version>"`, `Content-Type: application/octet-stream`
+* **Body**: Complete newly-encrypted `meta.bin` (`34 .. 65,536` bytes, fresh 8-byte nonce prefix).
+* **Responses**: `200 OK` `{ "memoryId": "...", "version": 2 }` or `409 Conflict`.
