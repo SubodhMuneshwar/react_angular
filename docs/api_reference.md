@@ -159,3 +159,18 @@ Allowed only while `status == "Pending"`. Deletes all staged `.part` files on te
 
 * **Headers**: `X-Vault-CSRF: 1`, `If-Match: "<version>"`
 * Moves Drive blobs to Trash, marks SQLite record `Trashed`, evicts cached thumbnail file, and returns `204 No Content`.
+
+---
+
+## 16. Standard Error Format (RFC 9457 `ProblemDetails`)
+
+All `4xx` and `5xx` errors return `application/problem+json` without internal stack traces or sensitive values:
+
+```json
+{
+  "type": "https://httpstatuses.com/409",
+  "title": "Version conflict",
+  "status": 409,
+  "detail": "Memory was modified by another session. Refresh and retry."
+}
+```
