@@ -174,3 +174,14 @@ All `4xx` and `5xx` errors return `application/problem+json` without internal st
   "detail": "Memory was modified by another session. Refresh and retry."
 }
 ```
+
+### 16.1 Status Code Summary
+
+| Code | Meaning in Vault API |
+| :--- | :--- |
+| `200` / `201` / `204` | Synchronous success |
+| `202` | Commit accepted; Drive upload running in background |
+| `206` | Ciphertext byte-range slice |
+| `401` / `403` | Session expired, wrong `K_auth`, or missing `X-Vault-CSRF` |
+| `409` | Concurrent edit version mismatch |
+| `413` / `507` | Chunk/file cap exceeded or temp staging disk full |
