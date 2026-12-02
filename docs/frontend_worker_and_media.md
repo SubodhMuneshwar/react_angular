@@ -14,3 +14,13 @@ Architecture guide for keeping cryptographic keys isolated inside a dedicated We
 ## 2. Zero-Copy `postMessage` Protocol
 
 All binary buffers crossing between React and `crypto.worker.js` use the `Transferable` list (`worker.postMessage(msg, [buffer])`) so `4 MiB` chunks transfer ownership in O(1) without cloning RAM.
+
+### 2.1 Worker Command Actions
+
+| Action | Inputs | Worker Output |
+| :--- | :--- | :--- |
+| `INIT_VAULT` | `passphrase` | Wrapped DEKs, `canary`, hashes, grouped Base32 Recovery Key |
+| `UNLOCK_VAULT` | `passphraseOrRecovery`, `canaryPayload` | Unlocks worker `DEK`, returns one-time `K_auth` for `/login` |
+| `ENCRYPT_CHUNK` | `memoryId`, `role`, `chunkIndex`, `isFinal`, `buffer` | `MV01` encrypted chunk `ArrayBuffer` |
+| `DECRYPT_BLOB` | `memoryId`, `role`, `cipherBuffer` | Verified plaintext `ArrayBuffer` |
+| `LOCK_NOW` | *none* | Drops key references & closes worker |
