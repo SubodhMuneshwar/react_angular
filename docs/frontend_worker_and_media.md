@@ -60,3 +60,7 @@ When `file.type === 'image/heic' || /\.heic$/i.test(file.name)`, the upload pipe
 
 * Uses `createImageBitmap(file, { imageOrientation: 'from-image' })` so portrait phone photos preserve upright EXIF orientation.
 * Scales down proportionally to max `480px` longest edge and encodes as `image/jpeg` (`quality: 0.82`, typically `18–35 KB`).
+
+### 6.1 Video Poster Frame Extraction
+
+Loads the local video `File` into an offscreen `<video muted playsInline preload="metadata">`, seeks to `Math.min(1.0, duration * 0.1)`, draws the frame onto `<canvas>`, and immediately revokes the temporary local `blob:` URL.
