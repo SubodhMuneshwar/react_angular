@@ -53,3 +53,10 @@ useEffect(() => {
 ## 5. iPhone `.heic` Upload Normalization
 
 When `file.type === 'image/heic' || /\.heic$/i.test(file.name)`, the upload pipeline executes `const { default: heic2any } = await import('heic2any')` and converts the image to `image/jpeg` (`quality: 0.92`) prior to thumbnail generation and encryption.
+
+---
+
+## 6. Thumbnail Generation (`createImageBitmap` + `<canvas>`)
+
+* Uses `createImageBitmap(file, { imageOrientation: 'from-image' })` so portrait phone photos preserve upright EXIF orientation.
+* Scales down proportionally to max `480px` longest edge and encodes as `image/jpeg` (`quality: 0.82`, typically `18–35 KB`).
