@@ -64,3 +64,7 @@ When `file.type === 'image/heic' || /\.heic$/i.test(file.name)`, the upload pipe
 ### 6.1 Video Poster Frame Extraction
 
 Loads the local video `File` into an offscreen `<video muted playsInline preload="metadata">`, seeks to `Math.min(1.0, duration * 0.1)`, draws the frame onto `<canvas>`, and immediately revokes the temporary local `blob:` URL.
+
+### 6.2 Video Size Guardrail (`150–200 MB`)
+
+Before slicing or uploading a video, the UI checks `file.size <= MAX_VIDEO_BYTES`. Oversized files show a friendly inline explanation suggesting trimming or 1080p export rather than failing mid-upload.
