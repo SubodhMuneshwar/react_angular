@@ -32,3 +32,18 @@ All binary buffers crossing between React and `crypto.worker.js` use the `Transf
 * Cards observe viewport entry with `rootMargin: '250px'`.
 * A FIFO/LIFO priority queue caps active thumbnail fetches + worker decryptions at **`4` concurrent tasks**.
 * If a user scrolls rapidly past a card before its fetch starts, its queued task is aborted via `AbortController`.
+
+---
+
+## 4. `URL.createObjectURL` Lifecycle Rules
+
+```jsx
+useEffect(() => {
+  let activeUrl = null;
+  // after worker decrypts bytes -> Blob:
+  // activeUrl = URL.createObjectURL(new Blob([plainBuffer], { type: mimeType }));
+  return () => {
+    if (activeUrl) URL.revokeObjectURL(activeUrl);
+  };
+}, [memoryId, version]);
+```
