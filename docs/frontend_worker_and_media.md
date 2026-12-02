@@ -47,3 +47,9 @@ useEffect(() => {
   };
 }, [memoryId, version]);
 ```
+
+---
+
+## 5. iPhone `.heic` Upload Normalization
+
+When `file.type === 'image/heic' || /\.heic$/i.test(file.name)`, the upload pipeline executes `const { default: heic2any } = await import('heic2any')` and converts the image to `image/jpeg` (`quality: 0.92`) prior to thumbnail generation and encryption.
