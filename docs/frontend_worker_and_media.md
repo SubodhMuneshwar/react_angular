@@ -24,3 +24,11 @@ All binary buffers crossing between React and `crypto.worker.js` use the `Transf
 | `ENCRYPT_CHUNK` | `memoryId`, `role`, `chunkIndex`, `isFinal`, `buffer` | `MV01` encrypted chunk `ArrayBuffer` |
 | `DECRYPT_BLOB` | `memoryId`, `role`, `cipherBuffer` | Verified plaintext `ArrayBuffer` |
 | `LOCK_NOW` | *none* | Drops key references & closes worker |
+
+---
+
+## 3. Gallery Lazy Decrypt Queue (`IntersectionObserver`)
+
+* Cards observe viewport entry with `rootMargin: '250px'`.
+* A FIFO/LIFO priority queue caps active thumbnail fetches + worker decryptions at **`4` concurrent tasks**.
+* If a user scrolls rapidly past a card before its fetch starts, its queued task is aborted via `AbortController`.
