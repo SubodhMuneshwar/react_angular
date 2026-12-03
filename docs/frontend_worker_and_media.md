@@ -68,3 +68,14 @@ Loads the local video `File` into an offscreen `<video muted playsInline preload
 ### 6.2 Video Size Guardrail (`150–200 MB`)
 
 Before slicing or uploading a video, the UI checks `file.size <= MAX_VIDEO_BYTES`. Oversized files show a friendly inline explanation suggesting trimming or 1080p export rather than failing mid-upload.
+
+---
+
+## 7. Voice Note Recorder (`MediaRecorder`)
+
+Runtime MIME negotiation checks `MediaRecorder.isTypeSupported` in order:
+
+1. `audio/mp4` (plays natively across iOS Safari, macOS Safari, and modern Chromium/Windows)
+2. `audio/webm;codecs=opus` (Chromium & Firefox fallback)
+
+The selected MIME string is saved in `meta.bin` so `<audio>` binds the exact `Blob` type.
