@@ -81,3 +81,10 @@ Runtime MIME negotiation checks `MediaRecorder.isTypeSupported` in order:
 The selected MIME string is saved in `meta.bin` so `<audio>` binds the exact `Blob` type.
 
 Whenever recording finishes or the upload modal closes, `stream.getTracks().forEach(t => t.stop())` runs immediately so the browser's red microphone indicator turns off right away.
+
+---
+
+## 8. 15-Minute Inactivity Auto-Lock
+
+* Throttled listeners on `pointerdown`, `keydown`, and `touchstart` reset an idle deadline timestamp (`Date.now() + 15 * 60_000`).
+* Also checks elapsed time on `visibilitychange` (essential on mobile phones where background timers pause while the screen is locked!).
