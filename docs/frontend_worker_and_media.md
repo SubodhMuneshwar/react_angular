@@ -93,3 +93,9 @@ When the deadline expires:
 1. Send `LOCK_NOW` and call `worker.terminate()`.
 2. Clear React decrypted metadata state and revoke all active `blob:` URLs.
 3. Fire `POST /api/vault/logout` (`X-Vault-CSRF: 1`) and render `<VaultLockScreen />`.
+
+---
+
+## 9. In-Memory Search & Filtering
+
+Decrypted metadata objects stay only in React state while unlocked. `useDebounce(query, 180)` feeds a `useMemo` filter matching `title`, `story`, `author`, and `tags` case-insensitively without network round-trips.
