@@ -88,3 +88,8 @@ Whenever recording finishes or the upload modal closes, `stream.getTracks().forE
 
 * Throttled listeners on `pointerdown`, `keydown`, and `touchstart` reset an idle deadline timestamp (`Date.now() + 15 * 60_000`).
 * Also checks elapsed time on `visibilitychange` (essential on mobile phones where background timers pause while the screen is locked!).
+
+When the deadline expires:
+1. Send `LOCK_NOW` and call `worker.terminate()`.
+2. Clear React decrypted metadata state and revoke all active `blob:` URLs.
+3. Fire `POST /api/vault/logout` (`X-Vault-CSRF: 1`) and render `<VaultLockScreen />`.
