@@ -99,3 +99,9 @@ When the deadline expires:
 ## 9. In-Memory Search & Filtering
 
 Decrypted metadata objects stay only in React state while unlocked. `useDebounce(query, 180)` feeds a `useMemo` filter matching `title`, `story`, `author`, and `tags` case-insensitively without network round-trips.
+
+---
+
+## 10. Upload Progress & Resume UX
+
+`MemoryModal.jsx` tracks per-chunk progress (`chunk n / N`). If a network drop occurs, clicking **Retry** queries `GET .../chunks` and resumes encrypting/uploading from the first missing chunk index.
