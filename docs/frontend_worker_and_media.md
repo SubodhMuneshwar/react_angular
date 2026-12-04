@@ -79,3 +79,5 @@ Runtime MIME negotiation checks `MediaRecorder.isTypeSupported` in order:
 2. `audio/webm;codecs=opus` (Chromium & Firefox fallback)
 
 The selected MIME string is saved in `meta.bin` so `<audio>` binds the exact `Blob` type.
+
+Whenever recording finishes or the upload modal closes, `stream.getTracks().forEach(t => t.stop())` runs immediately so the browser's red microphone indicator turns off right away.
