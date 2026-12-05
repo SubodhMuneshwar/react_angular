@@ -79,3 +79,5 @@ Include `NoNewPrivileges=true`, `PrivateTmp=true`, `ProtectSystem=strict`, `Prot
 | `GOOGLE_REFRESH_TOKEN` | Long-lived `drive.file` refresh token |
 | `VAULT_DATA_DIR` | Persistent SQLite + cache directory |
 | `VAULT_STAGING_DIR` | Temp chunk staging directory |
+
+Once `POST /api/vault/init` succeeds and `vault.json` is stored in Drive, remove `VAULT_SETUP_TOKEN` from `/etc/mocuto-vault/env` so the setup code path is disabled by both configuration and database state.
