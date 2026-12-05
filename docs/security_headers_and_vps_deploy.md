@@ -19,3 +19,14 @@ vault.example.com {
 ### 1.1 Localhost-Only Kestrel Binding
 
 Kestrel binds strictly to `http://127.0.0.1:5000` (firewalled from public interfaces via `ufw` allowing only `80/tcp`, `443/tcp`, `443/udp`, and SSH). Configure `ForwardedHeadersOptions` trusting only `IPAddress.Loopback` so per-IP rate limiting reads the real client IP safely.
+
+---
+
+## 2. Content-Security-Policy (CSP) Breakdown
+
+| Directive | Value | Security Purpose |
+| :--- | :--- | :--- |
+| `default-src` | `'self'` | Blocks external origins by default |
+| `script-src` | `'self'` *(+ `'wasm-unsafe-eval'` only if HEIC WASM requires it)* | Blocks injected inline/third-party scripts |
+| `img-src` | `'self' blob: data:` | Allows decrypted image `blob:` URLs |
+| `media-src` | `'self' blob:` | Allows decrypted video & voice note `blob:` playback |
