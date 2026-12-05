@@ -30,3 +30,7 @@ Kestrel binds strictly to `http://127.0.0.1:5000` (firewalled from public interf
 | `script-src` | `'self'` *(+ `'wasm-unsafe-eval'` only if HEIC WASM requires it)* | Blocks injected inline/third-party scripts |
 | `img-src` | `'self' blob: data:` | Allows decrypted image `blob:` URLs |
 | `media-src` | `'self' blob:` | Allows decrypted video & voice note `blob:` playback |
+| `worker-src` | `'self' blob:` | Allows dedicated Web Crypto worker |
+| `connect-src` | `'self'` | Prevents JS exfiltration to third-party domains |
+| `object-src` | `'none'` | Disables legacy plugins |
+| `frame-ancestors` | `'none'` | Prevents clickjacking embeds |
