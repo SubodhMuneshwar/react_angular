@@ -81,3 +81,10 @@ Include `NoNewPrivileges=true`, `PrivateTmp=true`, `ProtectSystem=strict`, `Prot
 | `VAULT_STAGING_DIR` | Temp chunk staging directory |
 
 Once `POST /api/vault/init` succeeds and `vault.json` is stored in Drive, remove `VAULT_SETUP_TOKEN` from `/etc/mocuto-vault/env` so the setup code path is disabled by both configuration and database state.
+
+---
+
+## 7. Zero-Secret Logging Rules
+
+* Never log request bodies, `Cookie` headers, `X-Setup-Token`, `authKey`, or query tokens.
+* Log only `memoryId`, `role`, `chunkIndex`, HTTP status code, elapsed ms, and sanitized error categories.
