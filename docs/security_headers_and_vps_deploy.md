@@ -66,3 +66,16 @@ Browsers enforce three strict invariants on any cookie prefixed with `__Host-`:
 ### 5.1 `systemd` Service Hardening
 
 Include `NoNewPrivileges=true`, `PrivateTmp=true`, `ProtectSystem=strict`, `ProtectHome=true`, and explicit `ReadWritePaths=/var/lib/mocuto-vault /var/tmp/mocuto-staging` in `mocuto-vault.service`.
+
+---
+
+## 6. Required Environment Variables
+
+| Variable | Purpose |
+| :--- | :--- |
+| `VAULT_SETUP_TOKEN` | One-time high-entropy token for `POST /api/vault/init` (remove after setup) |
+| `GOOGLE_CLIENT_ID` | OAuth 2.0 Desktop/App Client ID |
+| `GOOGLE_CLIENT_SECRET` | OAuth 2.0 Client Secret |
+| `GOOGLE_REFRESH_TOKEN` | Long-lived `drive.file` refresh token |
+| `VAULT_DATA_DIR` | Persistent SQLite + cache directory |
+| `VAULT_STAGING_DIR` | Temp chunk staging directory |
