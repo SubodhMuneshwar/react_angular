@@ -51,3 +51,14 @@ Browsers enforce three strict invariants on any cookie prefixed with `__Host-`:
 * `/api/vault/login` & `/api/vault/init`: Token bucket / fixed window of `5 attempts per 5 minutes` per client IP.
 * `/api/vault/canary`: `30 requests per minute` per client IP.
 * Authenticated chunk uploads: `240 requests per minute` (supports fast multi-chunk uploads).
+
+---
+
+## 5. VPS Filesystem Layout & Permissions
+
+```text
+/opt/mocuto-vault/          # App binaries & wwwroot (owned by root, read-only)
+/var/lib/mocuto-vault/      # SQLite WAL DB & encrypted thumb cache (0700 mocuto:mocuto)
+/var/tmp/mocuto-staging/    # Staged incoming upload chunks (0700 mocuto:mocuto)
+/etc/mocuto-vault/env       # Environment secrets (0600 root:root, EnvironmentFile=)
+```
