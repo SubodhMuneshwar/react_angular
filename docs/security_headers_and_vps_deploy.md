@@ -62,3 +62,7 @@ Browsers enforce three strict invariants on any cookie prefixed with `__Host-`:
 /var/tmp/mocuto-staging/    # Staged incoming upload chunks (0700 mocuto:mocuto)
 /etc/mocuto-vault/env       # Environment secrets (0600 root:root, EnvironmentFile=)
 ```
+
+### 5.1 `systemd` Service Hardening
+
+Include `NoNewPrivileges=true`, `PrivateTmp=true`, `ProtectSystem=strict`, `ProtectHome=true`, and explicit `ReadWritePaths=/var/lib/mocuto-vault /var/tmp/mocuto-staging` in `mocuto-vault.service`.
