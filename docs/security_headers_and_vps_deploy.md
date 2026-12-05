@@ -34,3 +34,12 @@ Kestrel binds strictly to `http://127.0.0.1:5000` (firewalled from public interf
 | `connect-src` | `'self'` | Prevents JS exfiltration to third-party domains |
 | `object-src` | `'none'` | Disables legacy plugins |
 | `frame-ancestors` | `'none'` | Prevents clickjacking embeds |
+
+---
+
+## 3. Why `__Host-vault-session` Is Used
+
+Browsers enforce three strict invariants on any cookie prefixed with `__Host-`:
+1. Must be set with the `Secure` attribute over HTTPS.
+2. Must **not** include a `Domain` attribute (preventing subdomain cookie injection).
+3. Must set `Path=/`.
