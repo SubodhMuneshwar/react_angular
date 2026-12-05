@@ -43,3 +43,11 @@ Browsers enforce three strict invariants on any cookie prefixed with `__Host-`:
 1. Must be set with the `Secure` attribute over HTTPS.
 2. Must **not** include a `Domain` attribute (preventing subdomain cookie injection).
 3. Must set `Path=/`.
+
+---
+
+## 4. Per-IP Rate Limiting Policy
+
+* `/api/vault/login` & `/api/vault/init`: Token bucket / fixed window of `5 attempts per 5 minutes` per client IP.
+* `/api/vault/canary`: `30 requests per minute` per client IP.
+* Authenticated chunk uploads: `240 requests per minute` (supports fast multi-chunk uploads).
