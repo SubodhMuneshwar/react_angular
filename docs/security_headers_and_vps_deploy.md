@@ -95,3 +95,12 @@ Once `POST /api/vault/init` succeeds and `vault.json` is stored in Drive, remove
 
 * Production builds use `npm.cmd ci` (honoring exact versions in `package-lock.json`).
 * Run `npm.cmd audit --omit=dev` and `dotnet list package --vulnerable` prior to every release deployment.
+
+---
+
+## 9. Pre-Launch Checklist
+
+- [ ] HTTPS active with valid TLS certificate via Caddy.
+- [ ] Browser DevTools confirms zero CSP violations during photo, HEIC, video, and voice-note flows.
+- [ ] `__Host-vault-session` cookie shows `HttpOnly`, `Secure`, and `SameSite=Strict`.
+- [ ] Step 6 Disaster Recovery wipe-and-restore drill passed.
