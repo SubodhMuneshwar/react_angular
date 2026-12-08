@@ -49,3 +49,12 @@ Verification strategy covering the Google Drive console spike, Web Crypto Vitest
 ## 5. Step 3.5: Cross-Runtime Fixture Verification (Browser <-> .NET 10)
 
 Vitest writes deterministic encrypted fixture files (`vault.json`, `0b.bin`, `1b.bin`, `4mib_plus_1.bin`, `meta.bin`) for UUID `550e8400-e29b-41d4-a716-446655440000`, and `dotnet test` / `tools/decrypt-vault --verify-only` decrypts them and asserts exact SHA-256 plaintext parity.
+
+---
+
+## 6. Step 4: Backend Integration Tests
+
+* `POST /api/vault/init` rejects missing/wrong `X-Setup-Token` (`401`) and rejects second init call (`409`).
+* Concurrent `PUT /api/memories/{id}` with stale `If-Match` returns `409 Conflict`.
+* Partial chunk upload + resume query (`GET .../chunks`) + remaining chunks + commit succeeds.
+* Simulated restart with `status='committed'` on Drive reconciles SQLite from `Uploading` to `Committed`.
