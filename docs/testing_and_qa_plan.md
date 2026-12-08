@@ -13,3 +13,13 @@ Verification strategy covering the Google Drive console spike, Web Crypto Vitest
 | 3 | 20 MB resumable upload | Uploads with `N * 256 KiB` chunks; SHA-256 matches |
 | 4 | Byte-range download | `Range: bytes=1024-2047` returns exact 1,024 slice |
 | 5 | `appProperties` lifecycle | Query, flip `pending` -> `committed`, and Trash filter pass |
+
+---
+
+## 2. Step 3: Vitest Crypto Positive Round-Trips
+
+* **0-byte payload**: Produces 34-byte `MV01` output (`chunkIndex=0`, `isFinal=1`) and decrypts back to 0 bytes.
+* **1-byte payload**: Produces 35-byte `MV01` output and round-trips.
+* **Exact `4 MiB` (`4,194,304 B`)**: Single chunk (`4,194,338 B`) with `isFinal=1`.
+* **`4 MiB + 1 B` (`4,194,305 B`)**: Two chunks (`isFinal=0` then `isFinal=1`, `4,194,355 B` total).
+* **`50 MiB` payload**: 13 chunks streamed sequentially without holding full file in one buffer.
