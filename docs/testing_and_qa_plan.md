@@ -23,3 +23,15 @@ Verification strategy covering the Google Drive console spike, Web Crypto Vitest
 * **Exact `4 MiB` (`4,194,304 B`)**: Single chunk (`4,194,338 B`) with `isFinal=1`.
 * **`4 MiB + 1 B` (`4,194,305 B`)**: Two chunks (`isFinal=0` then `isFinal=1`, `4,194,355 B` total).
 * **`50 MiB` payload**: 13 chunks streamed sequentially without holding full file in one buffer.
+
+---
+
+## 3. Step 3: Mandatory Negative / Tamper Tests (All Must Reject)
+
+1. Single flipped bit in ciphertext body or 16-byte GCM tag.
+2. Single flipped bit in `FileNoncePrefix` or `ChunkSize` header.
+3. Swapped Chunk `0` and Chunk `1` payloads.
+4. Truncated multi-chunk stream missing the final `isFinal=1` chunk.
+5. Extra bytes appended after the `isFinal=1` chunk.
+6. Valid `thumb.bin` decrypted under `role = media` or a different `memoryId` UUID.
+7. Wrong passphrase and wrong Base32 Recovery Key.
