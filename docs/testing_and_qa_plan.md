@@ -58,3 +58,14 @@ Vitest writes deterministic encrypted fixture files (`vault.json`, `0b.bin`, `1b
 * Concurrent `PUT /api/memories/{id}` with stale `If-Match` returns `409 Conflict`.
 * Partial chunk upload + resume query (`GET .../chunks`) + remaining chunks + commit succeeds.
 * Simulated restart with `status='committed'` on Drive reconciles SQLite from `Uploading` to `Committed`.
+
+---
+
+## 7. Cross-Browser & Mobile Device QA
+
+| Flow | Desktop Chromium / Firefox | iOS Safari / Android Chrome |
+| :--- | :--- | :--- |
+| Unlock & Web Worker HKDF | Verify unlock & 15-min lock | Verify lock on screen sleep |
+| Photo + `.heic` upload | Verify JPEG output & EXIF orientation | Verify camera roll `.heic` upload |
+| Voice note record & play | Record & play back | Verify cross-device playback |
+| 150 MB video upload | Test chunk progress & pause/resume | Verify Blob playback memory headroom |
