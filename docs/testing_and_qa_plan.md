@@ -35,3 +35,11 @@ Verification strategy covering the Google Drive console spike, Web Crypto Vitest
 5. Extra bytes appended after the `isFinal=1` chunk.
 6. Valid `thumb.bin` decrypted under `role = media` or a different `memoryId` UUID.
 7. Wrong passphrase and wrong Base32 Recovery Key.
+
+---
+
+## 4. Key Hierarchy & Rotation Tests
+
+* Assert `dekCryptoKey.extractable === false` and verify `crypto.subtle.exportKey('raw', dekCryptoKey)` throws `InvalidAccessError`.
+* Rotate passphrase -> verify previously encrypted blobs still decrypt cleanly under the newly unwrapped `DEK`.
+* Recover via 256-bit Base32 Recovery Key -> unwrap `DEK`, set new passphrase, verify canary and old blobs.
