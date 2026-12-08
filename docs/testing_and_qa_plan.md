@@ -43,3 +43,9 @@ Verification strategy covering the Google Drive console spike, Web Crypto Vitest
 * Assert `dekCryptoKey.extractable === false` and verify `crypto.subtle.exportKey('raw', dekCryptoKey)` throws `InvalidAccessError`.
 * Rotate passphrase -> verify previously encrypted blobs still decrypt cleanly under the newly unwrapped `DEK`.
 * Recover via 256-bit Base32 Recovery Key -> unwrap `DEK`, set new passphrase, verify canary and old blobs.
+
+---
+
+## 5. Step 3.5: Cross-Runtime Fixture Verification (Browser <-> .NET 10)
+
+Vitest writes deterministic encrypted fixture files (`vault.json`, `0b.bin`, `1b.bin`, `4mib_plus_1.bin`, `meta.bin`) for UUID `550e8400-e29b-41d4-a716-446655440000`, and `dotnet test` / `tools/decrypt-vault --verify-only` decrypts them and asserts exact SHA-256 plaintext parity.
