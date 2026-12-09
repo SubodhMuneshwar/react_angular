@@ -75,3 +75,14 @@ Vitest writes deterministic encrypted fixture files (`vault.json`, `0b.bin`, `1b
 ## 8. Memory Leak Check
 
 Open 25 lightbox photos/videos in sequence, close each, and inspect `chrome://blob-internals` (or Performance Memory tab) to confirm `URL.revokeObjectURL` leaves zero leaked media blobs after unmount and zero retained buffers after auto-lock.
+
+---
+
+## 9. Secret-Hygiene Verification Commands
+
+Run before every commit during Steps 2–6:
+
+```powershell
+git status -s
+git ls-files | Select-String "secret|token|\.db|\.env"
+```
