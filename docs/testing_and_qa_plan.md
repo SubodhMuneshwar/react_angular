@@ -69,3 +69,9 @@ Vitest writes deterministic encrypted fixture files (`vault.json`, `0b.bin`, `1b
 | Photo + `.heic` upload | Verify JPEG output & EXIF orientation | Verify camera roll `.heic` upload |
 | Voice note record & play | Record & play back | Verify cross-device playback |
 | 150 MB video upload | Test chunk progress & pause/resume | Verify Blob playback memory headroom |
+
+---
+
+## 8. Memory Leak Check
+
+Open 25 lightbox photos/videos in sequence, close each, and inspect `chrome://blob-internals` (or Performance Memory tab) to confirm `URL.revokeObjectURL` leaves zero leaked media blobs after unmount and zero retained buffers after auto-lock.
