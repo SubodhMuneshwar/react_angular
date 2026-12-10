@@ -103,4 +103,18 @@ dotnet run --project backend
 > Status: React 19 is the primary frontend; Angular remains an optional Phase 2 study track.
 
 ---
+## 📚 Detailed Specifications (`@docs/`)
+
+* [Documentation Index](docs/INDEX.md)
+* [Full Architecture & Threat Model](ARCHITECTURE.md)
+* [MV01 Wire Format & Test Vectors](docs/wire_format_spec.md)
+* [Cloud Storage & Resumable Commit](docs/storage_and_resumability.md)
+* [SQLite (WAL) Schema & Indexing](docs/sqlite_schema_and_indexing.md)
+* [REST API Reference](docs/api_reference.md)
+* [Frontend Crypto Worker & Media Pipeline](docs/frontend_worker_and_media.md)
+* [Security Headers & VPS Deployment](docs/security_headers_and_vps_deploy.md)
+* [Standalone Decrypt CLI & Disaster Recovery](docs/disaster_recovery_and_cli.md)
+* [Testing & QA Plan](docs/testing_and_qa_plan.md)
+
+---
 *Building step-by-step from scratch.*
