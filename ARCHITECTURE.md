@@ -1,6 +1,6 @@
-# 🌸 Project Architecture & Cryptographic Specification
+# 💙 GoBlu — Project Architecture & Cryptographic Specification
 
-> **In One Sentence**: A private, two-person end-to-end encrypted memory vault for **Motyaa & Cutoo**—where photos, videos, voice notes, and stories are encrypted chunk-by-chunk inside the browser using the native **Web Crypto API** before being stored in your **5 TB Google Drive**.
+> **In One Sentence**: **GoBlu** is a private, two-person end-to-end encrypted memory vault for **Motyaa & Cutoo**—where photos, videos, voice notes, and stories are encrypted chunk-by-chunk inside the browser using the native **Web Crypto API** before being stored in your **5 TB Google Drive**.
 
 ---
 
