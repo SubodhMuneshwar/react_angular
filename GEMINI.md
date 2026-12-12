@@ -1,6 +1,6 @@
-# GEMINI.md: Workspace Rules & Architecture Guide
+# GEMINI.md: GoBlu Workspace Rules & Architecture Guide
 
-Welcome to the **Timeline** repository. This document defines the architectural invariants, directory mapping, coding standards, and verification protocols for pair-programming and autonomous agent operations in this workspace.
+Welcome to the **GoBlu** repository. This document defines the architectural invariants, directory mapping, coding standards, and verification protocols for pair-programming and autonomous agent operations in this workspace.
 
 ---
 
@@ -13,7 +13,6 @@ Welcome to the **Timeline** repository. This document defines the architectural 
 | **Backend API** | **.NET / C#** | `net10.0` (SDK `10.0.402`) | ASP.NET Core Web API, chunk staging, Drive sync |
 | **Working Index** | **SQLite** | `WAL Mode` | Local ciphertext metadata cache & upload state machine |
 | **API Documentation** | **OpenAPI / Swagger** | `Microsoft.AspNetCore.OpenApi 10.x` | Native endpoint documentation |
-| **Frontend (Optional)** | **Angular** | `22.2.x` | Optional Phase 2 comparison track |
 | **Security & Privacy** | **Web Crypto API** | Native (`PBKDF2` + `HKDF` + `AES-256-GCM`) | Dedicated Web Worker E2EE (`MV01` `4 MiB` chunks) |
 | **Storage Provider** | **Google Drive API** | v3 (`drive.file` scope) | App-owned 5 TB vault folder (`vault.json` + `*.bin`) |
 
@@ -36,8 +35,7 @@ Use canonical workspace-relative `@path` references when discussing or modifying
   * `@backend/DTOs/`: Data transfer objects with validation annotations
   * `@backend/Services/`: Business logic, thread safety, and persistence contracts
   * `@backend/Middleware/`: Global exception handling & security middleware
-* `@angular/`: `angular/` — Angular 22 frontend (Phase 2)
-* `@docs/`: `docs/` — Architectural guides & translation cheatsheets
+* `@docs/`: `docs/` — Cryptographic, storage, database, API, and deployment specifications
 * `@agents/`: `.agents/` — Custom Antigravity skills & workspace MCP configs
 
 ---
