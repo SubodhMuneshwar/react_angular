@@ -179,3 +179,7 @@ WHERE status = 'Committed';
 ## 10. Lightweight Schema Migrations
 
 Schema migrations run inside an immediate transaction (`BEGIN IMMEDIATE`) on startup, checking `PRAGMA user_version` and applying numbered forward SQL migrations idempotently without requiring heavy ORM runtime overhead.
+
+### 10.1 Single-Writer Coordination in .NET 10
+
+Because SQLite WAL allows concurrent readers with a single writer at a time, write transactions in `SqliteIndexRepository` stay short (never awaiting network/Drive I/O inside an open SQLite write transaction).
