@@ -195,3 +195,7 @@ When a user types a recovery key during recovery, input normalization strips spa
 | `AuthenticationFailed` | Web Crypto / .NET `AesGcm` tag mismatch |
 | `UnexpectedEof` | Stream ended before `isFinal == 1` chunk |
 | `TrailingData` | Extra bytes found after `isFinal == 1` chunk |
+
+### 11.1 Logging Hygiene for Decoder Errors
+
+Decoder error handlers log only the error enum code, `memoryId`, `role`, and `chunkIndex`—never raw header bytes, nonces, or partial decrypted buffers.
