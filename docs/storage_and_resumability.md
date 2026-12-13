@@ -140,3 +140,9 @@ When uploading to Google Drive, a read-only `ConcatenatedChunkStream` reads `{0.
 Whenever credentials rotate via `PUT /api/vault/credentials`, the server copies the existing `vault.json` on Drive to `vault.v{previousVersion}.json` before uploading the updated `vault.json`, preserving rollback history if a rotation is interrupted.
 
 Debounced SQLite snapshots (`index-snapshot-{timestamp}.sqlite`) created via `VACUUM INTO` retain the most recent `10` snapshots in Drive and move older snapshots to Drive Trash automatically.
+
+---
+
+## 12. Step 2 Spike Hygiene
+
+After the Step 2 console spike verifies all 9 Drive API acceptance checks, remove temporary 20 MB spike test blobs from Drive Trash so the production vault folder starts clean.
