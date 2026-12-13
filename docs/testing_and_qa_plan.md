@@ -86,3 +86,7 @@ Run before every commit during Steps 2–6:
 git status -s
 git ls-files | Select-String "secret|token|\.db|\.env"
 ```
+
+### 9.1 Fast Suite Runtime Target
+
+Keep default `vitest run` execution under 10 seconds by running the 50 MiB streaming test in deterministic 4 MiB buffer slices without disk temp writes.
