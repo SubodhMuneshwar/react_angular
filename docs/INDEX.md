@@ -1,6 +1,6 @@
 # 📚 Documentation Index
 
-Central map of architectural, cryptographic, database, API, and operational specifications for the **Private E2EE Memory Vault**.
+Central map of architectural, cryptographic, database, API, and operational specifications for the **GoBlu Private E2EE Memory Vault**.
 
 ---
 
