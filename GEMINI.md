@@ -10,11 +10,14 @@ Welcome to the **Timeline** repository. This document defines the architectural 
 |---|---|---|---|
 | **Frontend (Primary)** | **React** | `19.3.1` | User interface, client-side encryption, reactive state |
 | **Tooling & Linter** | **Vite / ESLint** | `vite@8.3.5`, `eslint@10.13.0` | Development server, bundling, ESLint hooks rules |
-| **Backend API** | **.NET / C#** | `net10.0` (SDK `10.0.402`) | ASP.NET Core Web API, Controllers, storage orchestration |
+| **Backend API** | **.NET / C#** | `net10.0` (SDK `10.0.402`) | ASP.NET Core Web API, chunk staging, Drive sync |
+| **Working Index** | **SQLite** | `WAL Mode` | Local ciphertext metadata cache & upload state machine |
 | **API Documentation** | **OpenAPI / Swagger** | `Microsoft.AspNetCore.OpenApi 10.x` | Native endpoint documentation |
-| **Frontend (Phase 2)** | **Angular** | `22.2.x` | Secondary frontend implementation for concept comparison |
-| **Security & Privacy** | **Web Crypto API** | Native Browser (AES-256-GCM) | Client-side End-to-End Encryption (E2EE) |
-| **Storage Provider** | **Google Drive API** | v3 via Backend Proxy (`IStorageProvider`) | Encrypted media storage (5 TB capacity plan) |
+| **Frontend (Optional)** | **Angular** | `22.2.x` | Optional Phase 2 comparison track |
+| **Security & Privacy** | **Web Crypto API** | Native (`PBKDF2` + `HKDF` + `AES-256-GCM`) | Dedicated Web Worker E2EE (`MV01` `4 MiB` chunks) |
+| **Storage Provider** | **Google Drive API** | v3 (`drive.file` scope) | App-owned 5 TB vault folder (`vault.json` + `*.bin`) |
+
+> **Authoritative Specs**: Always consult `@root/ARCHITECTURE.md` and `@docs/INDEX.md` (`@docs/wire_format_spec.md`, `@docs/storage_and_resumability.md`, `@docs/sqlite_schema_and_indexing.md`, `@docs/api_reference.md`) before implementing crypto, API, or storage features.
 
 ---
 
@@ -42,9 +45,10 @@ Use canonical workspace-relative `@path` references when discussing or modifying
 ## 🔒 Strict Coding Invariants
 
 ### 1. End-to-End Encryption (E2EE) Security Boundary
-* **Client-Side Only**: All photo, video, audio, and document payloads **must be encrypted in the client browser** using AES-256-GCM before network transmission.
-* **Ciphertext-Only Ingestion**: Backend DTOs and `IStorageProvider` (Google Drive) **only ever receive and store encrypted ciphertext streams/blobs, Initialization Vectors (IVs), and non-sensitive metadata—never plaintext media or raw cryptographic keys under any circumstance**.
-* **Key Isolation**: Master encryption keys are derived on-device (PBKDF2/Argon2 + AES-GCM) from user credentials and **must never be sent to the backend server, Google Drive, or any external service**.
+* **Web Crypto Only (In Dedicated Worker)**: Use only native Web Crypto primitives (`PBKDF2-SHA256` at `600,000` iterations -> `HKDF-SHA256` -> non-extractable `DEK` -> per-file `HKDF` keys -> `AES-256-GCM`). No custom crypto or third-party JS crypto libraries.
+* **`MV01` Wire Format & RFC 4122 UUIDs**: All `thumb`, `media`, and `meta` blobs use the `4 MiB` chunked `MV01` format (18-byte header in Chunk 0, 23-byte `AAD` with `isFinal`). In .NET 10, always write/parse UUID AAD bytes in RFC 4122 big-endian order (`Guid.TryWriteBytes(span, bigEndian: true)`).
+* **Ciphertext-Only Ingestion**: Backend DTOs, SQLite (`WAL`), temp disk staging, and Google Drive **only ever receive and store `MV01` ciphertext blobs, public salts/nonces, and `SHA-256(K_auth)` hashes—never plaintext media, passphrases, or raw cryptographic keys**.
+* **Constant-Time Auth & Hardened Sessions**: Compare all credential hashes and setup tokens using `CryptographicOperations.FixedTimeEquals`. Issue `__Host-vault-session` (`HttpOnly; Secure; SameSite=Strict`) cookies and require `X-Vault-CSRF: 1` on mutating routes.
 
 ### 2. .NET 10 Backend Invariants
 * **Clean Architecture & Separation of Concerns**: Controllers must remain thin. Controllers only handle HTTP status codes, routing, and model state validation. All data I/O and calculations must live in `Services/`.
